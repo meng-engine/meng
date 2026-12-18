@@ -35,7 +35,7 @@ sources = ["src/*.cppm", "src/*.cpp", "src/cellular/*.cppm", "src/cellular/*.cpp
 mcpplibs.cmdline = "0.6.0"
 mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
 mlibs.control = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
-omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "52e253689cb468395f79cec82594a9a1cb7b1ffd" }
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "4167190e234414cdec89c7ec41561da4105c96a2" }
 mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
 meng.cellular = { path = "../../modules/kernel/cellular" }
 "meng.cellular.present" = { path = "../../modules/kernel/cellular/present" }
