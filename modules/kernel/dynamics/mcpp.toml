@@ -33,8 +33,8 @@ sources  = ["src/*.cppm"]
 cxxflags = ["-fno-fast-math", "-ffp-contract=off", "-O2"]
 
 [dependencies]
-mlibs.dynamics = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
+mlibs.dynamics = { git = "https://github.com/meng-engine/mlibs", rev = "9a1b1cc3620b99955241ed8a22886757640dba60" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "9a1b1cc3620b99955241ed8a22886757640dba60" }
 
 # A body as an agent's subject (src/agent/, module meng.dynamics.agent; D-174): its steps on the clock
 # and history library, its operations through the agent kernel. A feature, so that the engine's kernels that
@@ -68,10 +68,10 @@ rigid3-scene = { implies = ["rigid3-matter"], sources = ["src/scene/*.cppm", "sr
 cts = { implies = ["matter"], sources = ["src/cts/*.cppm", "src/cts/*.cpp"] }
 
 [feature-deps.agent]
-mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
-mlibs.agent = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
-mlibs.control = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
-mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
+mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "9a1b1cc3620b99955241ed8a22886757640dba60" }
+mlibs.agent = { git = "https://github.com/meng-engine/mlibs", rev = "9a1b1cc3620b99955241ed8a22886757640dba60" }
+mlibs.control = { git = "https://github.com/meng-engine/mlibs", rev = "9a1b1cc3620b99955241ed8a22886757640dba60" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "9a1b1cc3620b99955241ed8a22886757640dba60" }
 openlifa.openas  = "0.2.1"
 
 [feature-deps.matter]
@@ -81,12 +81,12 @@ meng.matter = { path = "../matter", default-features = false }
 [feature-deps.rigid]
 mcpplibs.mwrap.box2d = "3.2.0"
 # The vector type (mlibs.math's: one definition for the family, the particles and what couples them).
-mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "9a1b1cc3620b99955241ed8a22886757640dba60" }
 
 [feature-deps.rigid3-scene]
 meng.particles = { path = "../particles" }
 # The bodies' shapes as the meshes particles meet (Scene::surfaces).
-mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "9a1b1cc3620b99955241ed8a22886757640dba60" }
 
 [feature-deps.rigid3-matter]
 # The air bodies stand in (meng.field): their guests' cell, the wind that pushes them.
@@ -94,14 +94,14 @@ meng.field = { path = "../field" }
 
 [feature-deps.rigid3]
 mcpplibs.mwrap.jolt = "5.6.0"
-mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "9a1b1cc3620b99955241ed8a22886757640dba60" }
 # What a body is made of: a material's mechanical columns (material_of), the matter kernel alone.
 meng.matter = { path = "../matter", default-features = false }
 
 [feature-deps.cts]
-mlibs.cts = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
-mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
+mlibs.cts = { git = "https://github.com/meng-engine/mlibs", rev = "9a1b1cc3620b99955241ed8a22886757640dba60" }
+mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "9a1b1cc3620b99955241ed8a22886757640dba60" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "9a1b1cc3620b99955241ed8a22886757640dba60" }
 # The standard table a body's material is read from (the suite's material case).
 meng.matter = { path = "../matter" }
 
@@ -112,5 +112,5 @@ features = ["agent", "matter", "rigid", "rigid3", "rigid3-agent", "rigid3-matter
 [dev-dependencies]
 mcpplibs.mtest   = "0.11.6"
 # tests/agent_test.cpp: the agent contract's suite on a body (mlibs.agent.cts), then kicks, seeks and branches.
-mlibs.agent.cts = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
-mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "dd800fbf4c9d9ed8a5dcb4b58359e03c866e28e7" }
+mlibs.agent.cts = { git = "https://github.com/meng-engine/mlibs", rev = "9a1b1cc3620b99955241ed8a22886757640dba60" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "9a1b1cc3620b99955241ed8a22886757640dba60" }

@@ -98,37 +98,37 @@ inline constexpr std::array<std::string_view, 1> examples_matter_events{{
 inline constexpr std::array<std::string_view, 1> examples_matter_branch{{
     "{\"op\":\"matter.branch\",\"steps\":60,\"place\":{\"material\":\"water\",\"region\":[2,0,8,2]}}",
 }};
-inline constexpr std::array<mlibs::control::Way, 2> then_matter_place{{
+inline constexpr std::array<mlibs::control::Way, 2> next_matter_place{{
     {"read what the field holds now", "{\"op\":\"matter.observe\"}"},
     {"read what happened because of it", "{\"op\":\"matter.events\"}"},
 }};
-inline constexpr std::array<mlibs::control::Way, 2> then_matter_apply{{
+inline constexpr std::array<mlibs::control::Way, 2> next_matter_apply{{
     {"read what the field holds now", "{\"op\":\"matter.observe\"}"},
     {"read what happened because of it", "{\"op\":\"matter.events\"}"},
 }};
-inline constexpr std::array<mlibs::control::Way, 2> then_matter_explode{{
+inline constexpr std::array<mlibs::control::Way, 2> next_matter_explode{{
     {"read what the field holds now", "{\"op\":\"matter.observe\"}"},
     {"read what happened because of it", "{\"op\":\"matter.events\"}"},
 }};
-inline constexpr std::array<mlibs::control::Way, 2> then_matter_heat{{
+inline constexpr std::array<mlibs::control::Way, 2> next_matter_heat{{
     {"read what the field holds now", "{\"op\":\"matter.observe\"}"},
     {"read what happened because of it", "{\"op\":\"matter.events\"}"},
 }};
-inline constexpr std::array<mlibs::control::Way, 2> then_matter_pour{{
+inline constexpr std::array<mlibs::control::Way, 2> next_matter_pour{{
     {"read what the field holds now", "{\"op\":\"matter.observe\"}"},
     {"read what happened because of it", "{\"op\":\"matter.events\"}"},
 }};
 
-// Read a field of matter by material and in units, place a material, apply a quantity, ask why a cell is what it is, what happened, and what would.
+// Read a field of matter by material and in units, place a material, apply a quantity, ask why a cell is what it is, what happened, and what would. Speak of the field as matter: materials by name, channels in their units, laws by name. Time stays the field's catalog's (`field.step`, `field.seek`), and every `matter` answer says the frame it is of. Do not guess a property: a law's condition is given as it is written.
 inline constexpr std::array<mlibs::control::CatalogEntry, 11> catalog{{
     {{"matter.describe", openas::Effect::read, false}, "What the world is made of: its materials, its channels with their units, its laws by name, kind and place in the definition; one material's properties or one law in full when named", parameters_matter_describe, "json", mlibs::control::Cost::bounded, "", false, false, false, examples_matter_describe},
     {{"matter.observe", openas::Effect::read, false}, "A region as matter: how many cells of each material, each channel in its unit (least, most, mean), how many cells are in each named state (burning)", parameters_matter_observe, "json", mlibs::control::Cost::bounded, "", false, false, false, examples_matter_observe},
     {{"matter.at", openas::Effect::read, false}, "One cell: its material and phase, its channels in their units, and its properties where its state leaves them other than written (wet: a higher ignition)", parameters_matter_at, "json", mlibs::control::Cost::bounded, "", false, false, false, examples_matter_at},
-    {{"matter.place", openas::Effect::reversible, false}, "Makes a region of a material anew — every channel as a new instance of it has — in one frame, recorded with who placed it", parameters_matter_place, "json", mlibs::control::Cost::bounded, "field.seek to the frame before it", false, false, false, examples_matter_place, "put add build draw create wall remove erase", then_matter_place},
-    {{"matter.apply", openas::Effect::reversible, false}, "A quantity applied to a region — a channel set to, raised by or lowered by an amount in its unit (heat: temperature add 400) — in one frame, recorded with who applied it", parameters_matter_apply, "json", mlibs::control::Cost::bounded, "field.seek to the frame before it", false, false, false, examples_matter_apply, "fire burn heat cool freeze wet dry charge change", then_matter_apply},
-    {{"matter.explode", openas::Effect::reversible, false}, "An explosion at a cell: a pressure over a disc and a heat at its middle — each row of it an edit of the field's, recorded with who made it. What follows is the laws' — what is brittle shatters, what is loose is thrown, what burns is lit; nothing is turned into anything by the operation", parameters_matter_explode, "json", mlibs::control::Cost::bounded, "field.seek to the frame before it", false, false, false, examples_matter_explode, "blast bomb blow break destroy shatter", then_matter_explode},
-    {{"matter.heat", openas::Effect::reversible, false}, "A temperature set over the square about a cell, recorded with who set it", parameters_matter_heat, "json", mlibs::control::Cost::bounded, "field.seek to the frame before it", false, false, false, examples_matter_heat, "fire burn ignite light hot warm melt boil", then_matter_heat},
-    {{"matter.pour", openas::Effect::reversible, false}, "A material placed about a cell wherever there is only gas — nothing that is there is replaced — each cell an edit of the field's, recorded with who poured it; says how many cells it filled", parameters_matter_pour, "json", mlibs::control::Cost::bounded, "field.seek to the frame before it", false, false, false, examples_matter_pour, "fill flood spill liquid add", then_matter_pour},
+    {{"matter.place", openas::Effect::reversible, false}, "Makes a region of a material anew — every channel as a new instance of it has — in one frame, recorded with who placed it", parameters_matter_place, "json", mlibs::control::Cost::bounded, "field.seek to the frame before it", false, false, false, examples_matter_place, "put add build draw create wall remove erase", next_matter_place},
+    {{"matter.apply", openas::Effect::reversible, false}, "A quantity applied to a region — a channel set to, raised by or lowered by an amount in its unit (heat: temperature add 400) — in one frame, recorded with who applied it", parameters_matter_apply, "json", mlibs::control::Cost::bounded, "field.seek to the frame before it", false, false, false, examples_matter_apply, "fire burn heat cool freeze wet dry charge change", next_matter_apply},
+    {{"matter.explode", openas::Effect::reversible, false}, "An explosion at a cell: a pressure over a disc and a heat at its middle — each row of it an edit of the field's, recorded with who made it. What follows is the laws' — what is brittle shatters, what is loose is thrown, what burns is lit; nothing is turned into anything by the operation", parameters_matter_explode, "json", mlibs::control::Cost::bounded, "field.seek to the frame before it", false, false, false, examples_matter_explode, "blast bomb blow break destroy shatter", next_matter_explode},
+    {{"matter.heat", openas::Effect::reversible, false}, "A temperature set over the square about a cell, recorded with who set it", parameters_matter_heat, "json", mlibs::control::Cost::bounded, "field.seek to the frame before it", false, false, false, examples_matter_heat, "fire burn ignite light hot warm melt boil", next_matter_heat},
+    {{"matter.pour", openas::Effect::reversible, false}, "A material placed about a cell wherever there is only gas — nothing that is there is replaced — each cell an edit of the field's, recorded with who poured it; says how many cells it filled", parameters_matter_pour, "json", mlibs::control::Cost::bounded, "field.seek to the frame before it", false, false, false, examples_matter_pour, "fill flood spill liquid add", next_matter_pour},
     {{"matter.explain", openas::Effect::read, false}, "Why a cell is what it is: what is on record of it, the latest first — the law that held (its name, its condition, its place in the definition), what the law read, and the neighbours' parts: who gave what it needed, who took it away, what was beside it when something ran short, each followed to its own cause and to who placed or applied what — and, for a law named, whether it holds now and which comparison fails", parameters_matter_explain, "json", mlibs::control::Cost::bounded, "", false, false, false, examples_matter_explain, "why cause reason who blame"},
     {{"matter.events", openas::Effect::read, false}, "What happened, oldest first: cells that became another material (by which law), named states begun and ended (ignite, go_out), edits and their actors — since a frame, of a name, in a region", parameters_matter_events, "json", mlibs::control::Cost::bounded, "", false, false, false, examples_matter_events, "log history happened timeline"},
     {{"matter.branch", openas::Effect::read, false}, "What would be: the field some steps ahead — a material placed or a quantity applied first when given — as the materials of a region with their change, and the events that would happen, counted by name; the field itself untouched", parameters_matter_branch, "json", mlibs::control::Cost::bounded, "", false, false, false, examples_matter_branch, "predict preview future simulate try whatif"},
@@ -150,23 +150,27 @@ inline constexpr std::array<std::string_view, 2> steps_heat_a_spot{{
 inline constexpr std::array<std::string_view, 1> steps_ask_what_would_happen{{
     "{\"op\":\"matter.branch\",\"steps\":60,\"place\":{\"material\":\"water\",\"region\":[2,0,8,2]}}",
 }};
-inline constexpr std::array<mlibs::control::Task, 4> guide_tasks{{
-    {"learn-what-there-is", "Read the materials, channels and laws of this world, then the field as it is", steps_learn_what_there_is},
-    {"place-and-ask-why", "Place a material, read the cell, and ask why it is what it is", steps_place_and_ask_why},
-    {"heat-a-spot", "Raise the temperature of a region and read what happened", steps_heat_a_spot},
-    {"ask-what-would-happen", "See the field some steps ahead with a material placed first, the world itself untouched", steps_ask_what_would_happen},
+inline constexpr std::array<std::string_view, 1> steps_see_what_happened_meanwhile{{
+    "{\"op\":\"matter.events\",\"since\":1}",
 }};
-inline constexpr mlibs::control::Guide guide{"Read a field of matter by material and in units, place a material, apply a quantity, ask why a cell is what it is, what happened, and what would.", guide_tasks};
+inline constexpr std::array<mlibs::control::Task, 5> guide_tasks{{
+    {"learn-what-there-is", "Read the materials, channels and laws of this world, then the field as it is", steps_learn_what_there_is, "`matter.describe` first: the materials, the channels with their units, the laws; then one material (`material`) or one law (`law`) in full, when it matters. Then look: `matter.observe` over a region gives the cells of each material, each channel's least, most and mean in its unit, and how many cells are in each named state (burning)."},
+    {"place-and-ask-why", "Place a material, read the cell, and ask why it is what it is", steps_place_and_ask_why, "`matter.at` reads one cell, and also gives the properties its state has changed (`adjusted`: wet wood's ignition point). `matter.explain` on the cell says why it is what it is: read `records` from the first (the latest): `what` happened, by which `law`, what the law `read`, and the neighbours' parts (who `gave` what it needed, who `took` it away, what was `beside` it when something ran short), each with its own `because`, back to an `applied` or `placed` with its `by`. `depth` says how far back (2 unless said). For something that did not happen, name the law: `judged` says whether it holds now, the comparison that `fails`, and the values read. What `explain` says a law read is what `describe` says the law compares, and a record names an actor the session knows, never one a request claims."},
+    {"heat-a-spot", "Raise the temperature of a region and read what happened", steps_heat_a_spot, "Change with `matter.place` (a region of a material, new) and `matter.apply` (a channel `set`, raised by `add` or lowered by `take`, in its unit). Each is a frame, recorded with who did it; `field.seek` to the frame before takes it back."},
+    {"ask-what-would-happen", "See the field some steps ahead with a material placed first, the world itself untouched", steps_ask_what_would_happen, "Before changing anything, `matter.branch` runs some steps ahead on a copy, a material placed or a quantity applied first, and answers the materials of a region now and then, and what would happen, counted by name (`ignite`, `boil`, `freeze`). Compare two branches. A branch's `events` are the events of the same frames when they are stepped."},
+    {"see-what-happened-meanwhile", "Read what happened since the frame last known", steps_see_what_happened_meanwhile, "`matter.events` since the frame last known, of a `name`, in a `region`; with a `budget` the latest are kept and `more` says how many were left out."},
+}};
+inline constexpr mlibs::control::Guide guide{"Read a field of matter by material and in units, place a material, apply a quantity, ask why a cell is what it is, what happened, and what would. Speak of the field as matter: materials by name, channels in their units, laws by name. Time stays the field's catalog's (`field.step`, `field.seek`), and every `matter` answer says the frame it is of. Do not guess a property: a law's condition is given as it is written.", guide_tasks};
 }  // namespace meng::cellular::matter_agent
 
 // The listing (matter.ops.json), as written beside this file, after its mark (mlibs.apart: data a page
 // carries apart until it is first read — a reader asks for it through mlibs::apart::present).
 namespace meng::cellular::matter_agent::carried {
-inline constexpr char listing[] = "\0" "omui.apart\0" "data\0" "12226\0" "" R"listing({
+inline constexpr char listing[] = "\0" "omui.apart\0" "data\0" "14573\0" "" R"listing({
   "kind": "omui.ops",
-  "version": 1,
+  "version": 2,
   "product": "matter",
-  "doc": "Read a field of matter by material and in units, place a material, apply a quantity, ask why a cell is what it is, what happened, and what would.",
+  "doc": "Read a field of matter by material and in units, place a material, apply a quantity, ask why a cell is what it is, what happened, and what would. Speak of the field as matter: materials by name, channels in their units, laws by name. Time stays the field's catalog's (`field.step`, `field.seek`), and every `matter` answer says the frame it is of. Do not guess a property: a law's condition is given as it is written.",
   "tools": [
     {"name": "matter.describe", "description": "What the world is made of: its materials, its channels with their units, its laws by name, kind and place in the definition; one material's properties or one law in full when named", "effect": "read", "person": false, "delegated": false, "cost": "bounded", "undo": "", "undoable": false, "cancellable": false, "result": "json",
      "examples": [{"op":"matter.describe"}],
@@ -178,27 +182,27 @@ inline constexpr char listing[] = "\0" "omui.apart\0" "data\0" "12226\0" "" R"li
      "examples": [{"op":"matter.at","cell":[5,0]}],
      "inputSchema": {"type": "object", "properties": {"cell": {"description": "[x, y]", "x-space": "lattice-2d"}}, "required": ["cell"]}},
     {"name": "matter.place", "description": "Makes a region of a material anew — every channel as a new instance of it has — in one frame, recorded with who placed it", "effect": "reversible", "person": false, "delegated": false, "cost": "bounded", "undo": "field.seek to the frame before it", "undoable": false, "cancellable": false, "result": "json",
-     "then": [{"why": "read what the field holds now", "request": {"op":"matter.observe"}}, {"why": "read what happened because of it", "request": {"op":"matter.events"}}],
+     "next": [{"why": "read what the field holds now", "request": {"op":"matter.observe"}}, {"why": "read what happened because of it", "request": {"op":"matter.events"}}],
      "examples": [{"op":"matter.place","material":"water","region":[5,0,2,1]}],
      "keywords": ["put", "add", "build", "draw", "create", "wall", "remove", "erase"],
      "inputSchema": {"type": "object", "properties": {"material": {"type": "string", "description": "its name"}, "region": {"description": "[x, y, width, height] in cells", "x-space": "lattice-2d"}}, "required": ["material", "region"]}},
     {"name": "matter.apply", "description": "A quantity applied to a region — a channel set to, raised by or lowered by an amount in its unit (heat: temperature add 400) — in one frame, recorded with who applied it", "effect": "reversible", "person": false, "delegated": false, "cost": "bounded", "undo": "field.seek to the frame before it", "undoable": false, "cancellable": false, "result": "json",
-     "then": [{"why": "read what the field holds now", "request": {"op":"matter.observe"}}, {"why": "read what happened because of it", "request": {"op":"matter.events"}}],
+     "next": [{"why": "read what the field holds now", "request": {"op":"matter.observe"}}, {"why": "read what happened because of it", "request": {"op":"matter.events"}}],
      "examples": [{"op":"matter.apply","channel":"temperature","set":900,"region":[5,0,2,1]}],
      "keywords": ["fire", "burn", "heat", "cool", "freeze", "wet", "dry", "charge", "change"],
      "inputSchema": {"type": "object", "properties": {"channel": {"type": "string", "description": "its name: temperature, wetness, charge, pressure …"}, "set": {"type": "number", "description": "to this, in the channel's unit"}, "add": {"type": "number", "description": "raised by this"}, "take": {"type": "number", "description": "lowered by this"}, "region": {"description": "[x, y, width, height] in cells", "x-space": "lattice-2d"}}, "required": ["channel", "region"]}},
     {"name": "matter.explode", "description": "An explosion at a cell: a pressure over a disc and a heat at its middle — each row of it an edit of the field's, recorded with who made it. What follows is the laws' — what is brittle shatters, what is loose is thrown, what burns is lit; nothing is turned into anything by the operation", "effect": "reversible", "person": false, "delegated": false, "cost": "bounded", "undo": "field.seek to the frame before it", "undoable": false, "cancellable": false, "result": "json",
-     "then": [{"why": "read what the field holds now", "request": {"op":"matter.observe"}}, {"why": "read what happened because of it", "request": {"op":"matter.events"}}],
+     "next": [{"why": "read what the field holds now", "request": {"op":"matter.observe"}}, {"why": "read what happened because of it", "request": {"op":"matter.events"}}],
      "examples": [{"op":"matter.explode","cell":[5,3],"radius":2,"pressure":40000,"heat":900}],
      "keywords": ["blast", "bomb", "blow", "break", "destroy", "shatter"],
      "inputSchema": {"type": "object", "properties": {"cell": {"description": "[x, y]", "x-space": "lattice-2d"}, "radius": {"type": "integer", "description": "of the disc of pressure, in cells (1 … 64)"}, "pressure": {"type": "number", "description": "over the disc, in the channel's unit"}, "heat": {"type": "number", "description": "the temperature at its middle, in kelvin"}, "heat_radius": {"type": "integer", "description": "of the square of heat, in cells (default: half the radius)"}}, "required": ["cell", "radius"]}},
     {"name": "matter.heat", "description": "A temperature set over the square about a cell, recorded with who set it", "effect": "reversible", "person": false, "delegated": false, "cost": "bounded", "undo": "field.seek to the frame before it", "undoable": false, "cancellable": false, "result": "json",
-     "then": [{"why": "read what the field holds now", "request": {"op":"matter.observe"}}, {"why": "read what happened because of it", "request": {"op":"matter.events"}}],
+     "next": [{"why": "read what the field holds now", "request": {"op":"matter.observe"}}, {"why": "read what happened because of it", "request": {"op":"matter.events"}}],
      "examples": [{"op":"matter.heat","cell":[5,3],"radius":1,"kelvin":900}],
      "keywords": ["fire", "burn", "ignite", "light", "hot", "warm", "melt", "boil"],
      "inputSchema": {"type": "object", "properties": {"cell": {"description": "[x, y]", "x-space": "lattice-2d"}, "radius": {"type": "integer", "description": "of the square, in cells (0 … 64)"}, "kelvin": {"type": "number", "description": "the temperature"}}, "required": ["cell", "radius", "kelvin"]}},
     {"name": "matter.pour", "description": "A material placed about a cell wherever there is only gas — nothing that is there is replaced — each cell an edit of the field's, recorded with who poured it; says how many cells it filled", "effect": "reversible", "person": false, "delegated": false, "cost": "bounded", "undo": "field.seek to the frame before it", "undoable": false, "cancellable": false, "result": "json",
-     "then": [{"why": "read what the field holds now", "request": {"op":"matter.observe"}}, {"why": "read what happened because of it", "request": {"op":"matter.events"}}],
+     "next": [{"why": "read what the field holds now", "request": {"op":"matter.observe"}}, {"why": "read what happened because of it", "request": {"op":"matter.events"}}],
      "examples": [{"op":"matter.pour","material":"water","cell":[5,0],"radius":1}],
      "keywords": ["fill", "flood", "spill", "liquid", "add"],
      "inputSchema": {"type": "object", "properties": {"material": {"type": "string", "description": "its name"}, "cell": {"description": "[x, y]", "x-space": "lattice-2d"}, "radius": {"type": "integer", "description": "of the square, in cells (0 … 64)"}, "reach": {"type": "integer", "description": "no further than this many steps (across plus down) from the middle; 0 or absent: the whole square"}}, "required": ["material", "cell", "radius"]}},
@@ -217,21 +221,24 @@ inline constexpr char listing[] = "\0" "omui.apart\0" "data\0" "12226\0" "" R"li
   ],
   "tiers": [],
   "tasks": [
-    {"name": "learn-what-there-is", "summary": "Read the materials, channels and laws of this world, then the field as it is", "steps": [
+    {"name": "learn-what-there-is", "summary": "Read the materials, channels and laws of this world, then the field as it is", "doc": "`matter.describe` first: the materials, the channels with their units, the laws; then one material (`material`) or one law (`law`) in full, when it matters. Then look: `matter.observe` over a region gives the cells of each material, each channel's least, most and mean in its unit, and how many cells are in each named state (burning).", "steps": [
       {"op":"matter.describe"},
       {"op":"matter.observe"}
     ]},
-    {"name": "place-and-ask-why", "summary": "Place a material, read the cell, and ask why it is what it is", "steps": [
+    {"name": "place-and-ask-why", "summary": "Place a material, read the cell, and ask why it is what it is", "doc": "`matter.at` reads one cell, and also gives the properties its state has changed (`adjusted`: wet wood's ignition point). `matter.explain` on the cell says why it is what it is: read `records` from the first (the latest): `what` happened, by which `law`, what the law `read`, and the neighbours' parts (who `gave` what it needed, who `took` it away, what was `beside` it when something ran short), each with its own `because`, back to an `applied` or `placed` with its `by`. `depth` says how far back (2 unless said). For something that did not happen, name the law: `judged` says whether it holds now, the comparison that `fails`, and the values read. What `explain` says a law read is what `describe` says the law compares, and a record names an actor the session knows, never one a request claims.", "steps": [
       {"op":"matter.place","material":"water","region":[5,0,2,1]},
       {"op":"matter.at","cell":[5,0]},
       {"op":"matter.explain","cell":[5,0]}
     ]},
-    {"name": "heat-a-spot", "summary": "Raise the temperature of a region and read what happened", "steps": [
+    {"name": "heat-a-spot", "summary": "Raise the temperature of a region and read what happened", "doc": "Change with `matter.place` (a region of a material, new) and `matter.apply` (a channel `set`, raised by `add` or lowered by `take`, in its unit). Each is a frame, recorded with who did it; `field.seek` to the frame before takes it back.", "steps": [
       {"op":"matter.apply","channel":"temperature","set":900,"region":[5,0,2,1]},
       {"op":"matter.events"}
     ]},
-    {"name": "ask-what-would-happen", "summary": "See the field some steps ahead with a material placed first, the world itself untouched", "steps": [
+    {"name": "ask-what-would-happen", "summary": "See the field some steps ahead with a material placed first, the world itself untouched", "doc": "Before changing anything, `matter.branch` runs some steps ahead on a copy, a material placed or a quantity applied first, and answers the materials of a region now and then, and what would happen, counted by name (`ignite`, `boil`, `freeze`). Compare two branches. A branch's `events` are the events of the same frames when they are stepped.", "steps": [
       {"op":"matter.branch","steps":60,"place":{"material":"water","region":[2,0,8,2]}}
+    ]},
+    {"name": "see-what-happened-meanwhile", "summary": "Read what happened since the frame last known", "doc": "`matter.events` since the frame last known, of a `name`, in a `region`; with a `budget` the latest are kept and `more` says how many were left out.", "steps": [
+      {"op":"matter.events","since":1}
     ]}
   ]
 }
@@ -239,5 +246,5 @@ inline constexpr char listing[] = "\0" "omui.apart\0" "data\0" "12226\0" "" R"li
 }  // namespace meng::cellular::matter_agent::carried
 
 export namespace meng::cellular::matter_agent {
-inline constexpr std::string_view listing{carried::listing + 23, 12226};
+inline constexpr std::string_view listing{carried::listing + 23, 14573};
 }  // namespace meng::cellular::matter_agent

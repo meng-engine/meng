@@ -11,7 +11,7 @@ export default defineOps({
   module: "meng.nav.agent",
   namespace: "meng::nav::agent",
   generated: "src/agent",
-  doc: "Build a navigation mesh from triangles, ask paths, rays and the nearest place on it, add walkers and send them, place obstacles and links, step the crowd, return to a frame, and ask what would be.",
+  doc: "Build a navigation mesh from triangles, ask paths, rays and the nearest place on it, add walkers and send them, place obstacles and links, step the crowd, return to a frame, and ask what would be. A place is metres, `[x, y, z]` with y up. Why a walker went where it went as a record (who sent it, which walker made it step aside, why its path was planned again) comes with the kernels' record of causes. Bodies of a 3D rigid world are not seen by the crowd unless placed here as obstacles.",
   operations: [
     {
       name: "nav.observe",
@@ -65,7 +65,7 @@ export default defineOps({
     },
     {
       name: "nav.build",
-      then: [{ why: "see what was built", request: { op: "nav.observe" } }],
+      next: [{ why: "see what was built", request: { op: "nav.observe" } }],
       examples: [{ points: [[-10, 0, -10], [-10, 0, 10], [10, 0, 10], [10, 0, -10]], corners: [0, 1, 2, 0, 2, 3] }],
       effect: "reversible",
       summary: "The mesh built anew from triangles for one size of walker; the obstacles, links and walkers of the old one go",
@@ -83,7 +83,7 @@ export default defineOps({
     },
     {
       name: "nav.add",
-      then: [{ why: "send it somewhere", request: { op: "nav.target", walker: 1, to: [5, 0, -5] } }],
+      next: [{ why: "send it somewhere", request: { op: "nav.target", walker: 1, to: [5, 0, -5] } }],
       examples: [{ at: [-5, 0, -6] }],
       effect: "reversible",
       summary: "A walker of the crowd, at the nearest place on the mesh to `at`",
@@ -106,7 +106,7 @@ export default defineOps({
     },
     {
       name: "nav.target",
-      then: [{ why: "step the crowd: it walks from the next step", request: { op: "nav.step", steps: 60 } }],
+      next: [{ why: "step the crowd: it walks from the next step", request: { op: "nav.step", steps: 60 } }],
       examples: [{ walker: 1, to: [5, 0, -5] }],
       effect: "reversible",
       summary: "A walker sent to the nearest place on the mesh to `to`, its path planned whole now (or stopped, with no `to`)",
@@ -119,12 +119,12 @@ export default defineOps({
     },
     {
       name: "nav.obstacle",
-      then: [{ why: "see whether the way is still open", request: { op: "nav.path", from: [-5, 0, -5], to: [5, 0, -5] } }],
+      next: [{ why: "see whether the way is still open", request: { op: "nav.path", from: [-5, 0, -5], to: [5, 0, -5] } }],
       examples: [{ shape: "cylinder", at: [0, 0, 11.5], radius: 1.2, height: 2 }],
       effect: "reversible",
       summary: "An obstacle placed (a cylinder or a box) or taken away (`remove`): the tiles under it are built again, and walkers whose way it crosses plan again",
       params: [
-        { name: "shape", type: "string", doc: "cylinder (the default: `at` its base) or box (`at` its centre)", optional: true },
+        { name: "shape", type: "string", doc: "cylinder (the default: `at` its base) or box (`at` its centre)", optional: true, values: ["cylinder", "box"] },
         { name: "at", type: "json", doc: "[x, y, z]", optional: true },
         { name: "radius", type: "number", doc: "cylinder: m (0.5)", optional: true },
         { name: "height", type: "number", doc: "cylinder: m (2)", optional: true },
@@ -153,7 +153,7 @@ export default defineOps({
     },
     {
       name: "nav.step",
-      then: [{ why: "read where the walkers are", request: { op: "nav.where" } }],
+      next: [{ why: "read where the walkers are", request: { op: "nav.where" } }],
       effect: "reversible",
       summary: "Steps the crowd: every walker steered along its corridor, kept apart, moved on the mesh, carried across a link",
       params: [{ name: "steps", type: "integer", doc: "how many (1 when none is given)", optional: true }],
@@ -163,7 +163,7 @@ export default defineOps({
     },
     {
       name: "nav.seek",
-      then: [{ why: "read the world at the frame returned to", request: { op: "nav.observe" } }],
+      next: [{ why: "read the world at the frame returned to", request: { op: "nav.observe" } }],
       examples: [{ frame: 60 }],
       effect: "reversible",
       summary: "Returns to a frame within the history kept, bit for bit (a checkpoint and the inputs since, given again); what is stepped from there is a new branch",
@@ -190,6 +190,7 @@ export default defineOps({
     {
       name: "find-the-way",
       summary: "Read the mesh, then the way between two places and how far a straight walk gets",
+      doc: "Ask `subjects` first: the subject `nav` says what it can do (observation within a budget, control, time, preview) and what it cannot yet (causes, the source of what it puts out, history). `nav.observe` gives the frame, the mesh's tiles and polygons, how many walkers are going which way, and how many obstacles and links there are. Ask the way before sending anyone: `nav.path` says whether it reaches (or ends as near as it can), its corners and its length; `nav.ray` whether a straight walk gets there and where it stops. A place off the mesh is refused, and `nav.nearest` finds the mesh near it. A refusal says why and what to ask instead (a walker or obstacle that is not there, a place off the mesh, steps out of range): do not repeat it.",
       steps: [
         { op: "nav.observe" },
         { op: "nav.path", from: [-5, 0, -5], to: [5, 0, -5] },
@@ -199,6 +200,7 @@ export default defineOps({
     {
       name: "send-a-walker",
       summary: "Add a walker, send it, step the crowd and read where it got to",
+      doc: "`nav.add` a walker, then `nav.target` it: its path is planned whole at once, and the answer says how it is going (`walking`, or `unreachable` when it can only get near). `nav.step` plays the crowd on; `nav.where` reads each walker's place, how it is going and the corners it steers for next (within a `budget` for many walkers). `arrived` is within its radius of the target. A walker across a link reads `crossing`; one whose ground was built away reads `off_mesh` and waits. The same requests give the same hash: run a sequence twice and compare.",
       steps: [
         { op: "nav.add", at: [-5, 0, -6] },
         { op: "nav.target", walker: 1, to: [5, 0, -5] },
@@ -209,10 +211,21 @@ export default defineOps({
     {
       name: "block-and-see",
       summary: "Ask what an obstacle would do before placing it: a branch ahead, then the obstacle and the path again",
+      doc: "To change the ground, `nav.obstacle` (a cylinder or a box; `remove` takes one away) or `nav.link` (a jump or a ladder between two places; `remove` too): only the tiles they touch are built again, and walkers whose way they cross plan again in the next step. Ask `nav.path` again to see the effect. Before changing anything, `nav.branch` says what would be some steps ahead (a walker sent first if one is given), the world itself untouched, and its hash is the hash of the same steps played.",
       steps: [
         { op: "nav.branch", steps: 60 },
         { op: "nav.obstacle", shape: "cylinder", at: [0, 0, 11.5], radius: 1.2, height: 2 },
         { op: "nav.path", from: [-5, 0, -5], to: [5, 0, -5] },
+      ],
+    },
+    {
+      name: "go-back-and-try-otherwise",
+      summary: "Step on, return to an earlier frame and run from there as a new branch",
+      doc: "To try otherwise after the fact, `nav.seek` back to a frame within the history kept.",
+      steps: [
+        { op: "nav.step", steps: 30 },
+        { op: "nav.seek", frame: 30 },
+        { op: "nav.observe" },
       ],
     },
   ],
