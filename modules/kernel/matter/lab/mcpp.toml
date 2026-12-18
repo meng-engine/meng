@@ -37,15 +37,15 @@ meng.matter = { path = ".." }
 meng.cellular = { path = "../../cellular", features = ["matter-agent"] }
 # Its picture: cells shaded by the look into an image, drawn through the renderer's frame entry.
 "meng.cellular.present" = { path = "../../cellular/present" }
-mrender.frame = { git = "https://github.com/meng-engine/mrender", rev = "5f215988ec1d154039e839f9f827d9695df27da9" }
-mrender.vector = { git = "https://github.com/meng-engine/mrender", rev = "5f215988ec1d154039e839f9f827d9695df27da9" }
-mrender.raster = { git = "https://github.com/meng-engine/mrender", rev = "5f215988ec1d154039e839f9f827d9695df27da9" }
-mlibs.agent = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }
-mlibs.control = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }
-mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }
-mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }
-mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }
+mrender.frame = { git = "https://github.com/meng-engine/mrender", rev = "04e2f7b1860aece5aed472843a4f0484efd0fb06" }
+mrender.vector = { git = "https://github.com/meng-engine/mrender", rev = "04e2f7b1860aece5aed472843a4f0484efd0fb06" }
+mrender.raster = { git = "https://github.com/meng-engine/mrender", rev = "04e2f7b1860aece5aed472843a4f0484efd0fb06" }
+mlibs.agent = { git = "https://github.com/meng-engine/mlibs", rev = "6a7ea13e34882a6718c02ef640ceaac50bbb0750" }
+mlibs.control = { git = "https://github.com/meng-engine/mlibs", rev = "6a7ea13e34882a6718c02ef640ceaac50bbb0750" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "6a7ea13e34882a6718c02ef640ceaac50bbb0750" }
+mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "6a7ea13e34882a6718c02ef640ceaac50bbb0750" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "6a7ea13e34882a6718c02ef640ceaac50bbb0750" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "6a7ea13e34882a6718c02ef640ceaac50bbb0750" }
 openlifa.openas  = "0.2.1"
 mcpplibs.os      = "0.4.14"
 nlohmann.json    = "3.12.0"
@@ -53,4 +53,4 @@ nlohmann.json    = "3.12.0"
 [dev-dependencies]
 mcpplibs.mtest = "0.11.6"
 # lab_test: the agent contract's suite on the lab.
-mlibs.agent.cts = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }
+mlibs.agent.cts = { git = "https://github.com/meng-engine/mlibs", rev = "6a7ea13e34882a6718c02ef640ceaac50bbb0750" }
