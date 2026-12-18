@@ -1,0 +1,30 @@
+[package]
+namespace = "meng.audio"
+name = "timeline"
+version = "0.1.0"
+description = "Optional immutable timeline-to-audio sample-clock automation"
+license = "Apache-2.0"
+platforms = ["linux", "macos", "windows", "emscripten"]
+repo = "https://github.com/meng-engine/meng"
+
+[package.metadata.openmui]
+maturity = "preview"  # release plan §2.1: stable, preview or experimental (lint maturity)
+separate = "library: sound on a timeline for films and studios"
+kind = "runtime"
+agent = { part = "meng.audio" }
+
+[targets.meng-audio-timeline]
+kind = "lib"
+
+[build]
+sources = ["src/*.cppm", "src/*.cpp"]
+cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
+
+[dependencies]
+sunrisepeak.hanim.timeline = { git = "https://github.com/Sunrisepeak/hanim", rev = "f5cffee1a4f3411f17ba7a78747f33f213b8f1d8" }
+meng.audio = { path = ".." }
+sunrisepeak.hanim.core = { git = "https://github.com/Sunrisepeak/hanim", rev = "f5cffee1a4f3411f17ba7a78747f33f213b8f1d8" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "c2c1cb45ef8c40e201b21603bba858907fcc660a" }
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.6"
