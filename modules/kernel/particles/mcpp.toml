@@ -36,13 +36,13 @@ cxxflags = ["-fno-fast-math", "-ffp-contract=off", "-O2"]
 agent = { sources = ["src/agent/*.cppm", "src/agent/*.cpp"] }
 
 [feature-deps.agent]
-mlibs.agent = { git = "https://github.com/meng-engine/mlibs", rev = "e1bb904a72bd83da551bfddd8a9946ffea5f3274" }
+mlibs.agent = { git = "https://github.com/meng-engine/mlibs", rev = "8d91a5b96cd73ed794bfdadbfaa8b84ae28ec02e" }
 
 [dependencies]
 meng.matter = { path = "../matter", default-features = false }
-mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "e1bb904a72bd83da551bfddd8a9946ffea5f3274" }
-mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "e1bb904a72bd83da551bfddd8a9946ffea5f3274" }
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "e1bb904a72bd83da551bfddd8a9946ffea5f3274" }
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "8d91a5b96cd73ed794bfdadbfaa8b84ae28ec02e" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "8d91a5b96cd73ed794bfdadbfaa8b84ae28ec02e" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "8d91a5b96cd73ed794bfdadbfaa8b84ae28ec02e" }
 
 [dev-dependencies]
 mcpplibs.mtest = "0.11.6"
