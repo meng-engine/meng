@@ -27,11 +27,11 @@ sources = ["src/*.cppm", "src/*.cpp"]
 
 [dependencies]
 meng.cellular = { path = ".." }
-mrender.vector = { git = "https://github.com/meng-engine/mrender", rev = "9c6de8e6d8b9fcede41553edbe1dee574290e087" }
-mrender.raster = { git = "https://github.com/meng-engine/mrender", rev = "9c6de8e6d8b9fcede41553edbe1dee574290e087" }
-mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "ac3f5c5c56bf0e3595360c262e6a805c5454caed" }
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "ac3f5c5c56bf0e3595360c262e6a805c5454caed" }
-mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "ac3f5c5c56bf0e3595360c262e6a805c5454caed" }
+mrender.vector = { git = "https://github.com/meng-engine/mrender", rev = "4d5de349c916ea6f025c2a2f6a866b721f49b642" }
+mrender.raster = { git = "https://github.com/meng-engine/mrender", rev = "4d5de349c916ea6f025c2a2f6a866b721f49b642" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
 
 [features]
 # A world of matter on screen by a ladder (src/world/, module meng.cellular.present.world; D-178): rich (the
@@ -43,17 +43,17 @@ world = { sources = ["src/world/*.cppm", "src/world/*.cpp"] }
 [feature-deps.world]
 meng.matter = { path = "../../matter", default-features = false, features = ["appearance"] }
 meng.cellular = { path = "..", features = ["rigid", "decor"] }
-mlibs.pipeline = { git = "https://github.com/meng-engine/mlibs", rev = "ac3f5c5c56bf0e3595360c262e6a805c5454caed" }
+mlibs.pipeline = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
 
 
 [dev-dependencies]
 mcpplibs.mtest = "0.11.6"
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "ac3f5c5c56bf0e3595360c262e6a805c5454caed" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
 # offscreen_test, agent_test: a field an agent operates (the kernel's `agent` feature) — under the agent contract's
 # suite, and drawn through the frame's entry and read back with no interface in the program.
 meng.cellular = { path = "..", features = ["agent"] }
-"mlibs.agent.cts" = { git = "https://github.com/meng-engine/mlibs", rev = "ac3f5c5c56bf0e3595360c262e6a805c5454caed" }
-mrender.frame = { git = "https://github.com/meng-engine/mrender", rev = "9c6de8e6d8b9fcede41553edbe1dee574290e087" }
-mlibs.agent = { git = "https://github.com/meng-engine/mlibs", rev = "ac3f5c5c56bf0e3595360c262e6a805c5454caed" }
-mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "ac3f5c5c56bf0e3595360c262e6a805c5454caed" }
-mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "ac3f5c5c56bf0e3595360c262e6a805c5454caed" }
+"mlibs.agent.cts" = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
+mrender.frame = { git = "https://github.com/meng-engine/mrender", rev = "4d5de349c916ea6f025c2a2f6a866b721f49b642" }
+mlibs.agent = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
+mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
