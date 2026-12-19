@@ -23,26 +23,26 @@ kind = "lib"
 sources = ["src/*.cppm", "src/*.cpp"]
 
 [dependencies]
-omui.core = { git = "https://github.com/meng-engine/omui", rev = "281ddafc95d1353dbcd29f045187f3b0200c7215" }
-omui.view = { git = "https://github.com/meng-engine/omui", rev = "281ddafc95d1353dbcd29f045187f3b0200c7215" }
+omui.core = { git = "https://github.com/meng-engine/omui", rev = "ba69afc628bc71ccb1c7b19449bd9c4e99c05271" }
+omui.view = { git = "https://github.com/meng-engine/omui", rev = "ba69afc628bc71ccb1c7b19449bd9c4e99c05271" }
 meng.input = { path = "../input" }
-mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "e579070cdd9f3c289b85b018b9888b0b07ce1c97" }
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "1b30c955815db013596e750caeda5c954cfb61ea" }
-mlibs.layout = { git = "https://github.com/meng-engine/mlibs", rev = "e579070cdd9f3c289b85b018b9888b0b07ce1c97" }
-mrender.raster = { git = "https://github.com/meng-engine/mrender", rev = "62b61bc9fa90a1f4fb5e561a05691416df23d582" }
-mrender.vector = { git = "https://github.com/meng-engine/mrender", rev = "62b61bc9fa90a1f4fb5e561a05691416df23d582" }
-mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "e579070cdd9f3c289b85b018b9888b0b07ce1c97" }
+mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "1b09f44ad8fd2eef8afdce82ed58c25f33e35519" }
+mlibs.layout = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }
+mrender.raster = { git = "https://github.com/meng-engine/mrender", rev = "267e2ff1e84530a9ba7a81d193f6d7c4bee8a612" }
+mrender.vector = { git = "https://github.com/meng-engine/mrender", rev = "267e2ff1e84530a9ba7a81d193f6d7c4bee8a612" }
+mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }
 
 [dev-dependencies]
-"mlibs.text.harfbuzz" = { git = "https://github.com/meng-engine/mlibs", rev = "e579070cdd9f3c289b85b018b9888b0b07ce1c97" }  # the shaper its tests draw text with (mlibs.text's slot)
+"mlibs.text.harfbuzz" = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }  # the shaper its tests draw text with (mlibs.text's slot)
 mcpplibs.mtest = "0.11.6"
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "e579070cdd9f3c289b85b018b9888b0b07ce1c97" }
-omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "281ddafc95d1353dbcd29f045187f3b0200c7215" }
-omui.semantic = { git = "https://github.com/meng-engine/omui", rev = "281ddafc95d1353dbcd29f045187f3b0200c7215" }
-mrender.mesh = { git = "https://github.com/meng-engine/mrender", rev = "62b61bc9fa90a1f4fb5e561a05691416df23d582" }
-mrender.scene = { git = "https://github.com/meng-engine/mrender", rev = "62b61bc9fa90a1f4fb5e561a05691416df23d582" }
-mrender.text = { git = "https://github.com/meng-engine/mrender", rev = "62b61bc9fa90a1f4fb5e561a05691416df23d582" }
-mlibs.text = { git = "https://github.com/meng-engine/mlibs", rev = "e579070cdd9f3c289b85b018b9888b0b07ce1c97" }
-mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "e579070cdd9f3c289b85b018b9888b0b07ce1c97" }
-mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "e579070cdd9f3c289b85b018b9888b0b07ce1c97" }
-meng.agent.control = { git = "https://github.com/meng-engine/magent", rev = "1b30c955815db013596e750caeda5c954cfb61ea" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }
+omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "ba69afc628bc71ccb1c7b19449bd9c4e99c05271" }
+omui.semantic = { git = "https://github.com/meng-engine/omui", rev = "ba69afc628bc71ccb1c7b19449bd9c4e99c05271" }
+mrender.mesh = { git = "https://github.com/meng-engine/mrender", rev = "267e2ff1e84530a9ba7a81d193f6d7c4bee8a612" }
+mrender.scene = { git = "https://github.com/meng-engine/mrender", rev = "267e2ff1e84530a9ba7a81d193f6d7c4bee8a612" }
+mrender.text = { git = "https://github.com/meng-engine/mrender", rev = "267e2ff1e84530a9ba7a81d193f6d7c4bee8a612" }
+mlibs.text = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }
+meng.agent.control = { git = "https://github.com/meng-engine/magent", rev = "1b09f44ad8fd2eef8afdce82ed58c25f33e35519" }

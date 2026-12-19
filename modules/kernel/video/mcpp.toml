@@ -35,13 +35,12 @@ sources  = ["src/*.cppm", "src/*.cpp"]
 cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 
 [dependencies]
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "e579070cdd9f3c289b85b018b9888b0b07ce1c97" }
-sunrisepeak.hanim.core = { git = "https://github.com/Sunrisepeak/hanim", rev = "1505e557e7946c758a21854db6ae3239cb8a6251" }
-sunrisepeak.hanim.timeline = { git = "https://github.com/Sunrisepeak/hanim", rev = "1505e557e7946c758a21854db6ae3239cb8a6251" }  # a timeline's sound (audio.timeline: a show's score and cues)
-mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "e579070cdd9f3c289b85b018b9888b0b07ce1c97" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }
+sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "e93e80de8c7fc216131a809f4204fdf2f49e01d6", default-features = false, features = ["timeline"] }
+mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }
 meng.audio = { path = "../audio" }
-mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "e579070cdd9f3c289b85b018b9888b0b07ce1c97" }
-mlibs.xdef = { git = "https://github.com/meng-engine/mlibs", rev = "e579070cdd9f3c289b85b018b9888b0b07ce1c97" }  # a snapshot's format checked first (D-209)
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }
+mlibs.xdef = { git = "https://github.com/meng-engine/mlibs", rev = "47aec0375c380a79a8c3aba69bd2e8a10c7dabea" }  # a snapshot's format checked first (D-209)
 
 [dev-dependencies]
 mcpplibs.mtest = "0.11.6"
