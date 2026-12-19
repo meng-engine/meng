@@ -28,7 +28,7 @@ sources = ["src/*.cppm", "src/*.cpp"]
 cxxflags = ["-fno-fast-math", "-ffp-contract=off", "-O2"]
 
 [dependencies]
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "bbb42e6ab1746c3650a674d0f58d8b348780d4f5" }
 
 # A definition from its JSON snapshot (src/json/, module meng.matter.json), and the standard one carried
 # in the program. A feature, on by default: the kernel alone — what a carrier's adapter takes (the lattice's,
@@ -42,14 +42,14 @@ json = { sources = ["src/json/*.cppm", "src/json/*.cpp", "src/json/generated/*.c
 appearance = { sources = ["src/appearance/*.cppm", "src/appearance/*.cpp", "src/appearance/generated/*.cppm"] }
 
 [feature-deps.json]
-mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
-mlibs.xdef = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }  # a snapshot's format checked first (D-209)
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "bbb42e6ab1746c3650a674d0f58d8b348780d4f5" }
+mlibs.xdef = { git = "https://github.com/meng-engine/mlibs", rev = "bbb42e6ab1746c3650a674d0f58d8b348780d4f5" }  # a snapshot's format checked first (D-209)
 
 [feature-deps.appearance]
-mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
-mlibs.xdef = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }  # a snapshot's format checked first (D-209)
-mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "bbb42e6ab1746c3650a674d0f58d8b348780d4f5" }
+mlibs.xdef = { git = "https://github.com/meng-engine/mlibs", rev = "bbb42e6ab1746c3650a674d0f58d8b348780d4f5" }  # a snapshot's format checked first (D-209)
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "bbb42e6ab1746c3650a674d0f58d8b348780d4f5" }
 
 [dev-dependencies]
 mcpplibs.mtest = "0.11.6"
-mlibs.cts = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
+mlibs.cts = { git = "https://github.com/meng-engine/mlibs", rev = "bbb42e6ab1746c3650a674d0f58d8b348780d4f5" }

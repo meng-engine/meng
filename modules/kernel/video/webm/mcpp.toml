@@ -28,11 +28,11 @@ sources  = ["src/*.cppm", "src/native/*.cpp"]
 cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 
 [dependencies]
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "54c330639b509c410c7c89708954d8bab3998031" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "bbb42e6ab1746c3650a674d0f58d8b348780d4f5" }
 meng.video = { path = ".." }
 mcpplibs.mwrap.libvpx = "1.17.0"
 mcpplibs.mwrap.opus   = "1.6.1"
 
 [dev-dependencies]
 mcpplibs.mtest = "0.11.6"
-sunrisepeak.hanim.core = { git = "https://github.com/Sunrisepeak/hanim", rev = "20072b62b5e49cf850073fa5acc7b69f24380efc" }
+sunrisepeak.hanim.core = { git = "https://github.com/Sunrisepeak/hanim", rev = "52cb87e55cfa02cb7f366bca380709708551a3c3" }
