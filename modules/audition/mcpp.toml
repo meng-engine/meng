@@ -31,19 +31,19 @@ kind = "lib"
 sources = ["src/*.cppm", "src/*.cpp", "src/catalog/*.cppm"]
 
 [dependencies]
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "f0db336e05a6a66827c82e29d286b509516493fe", features = ["host"] }
-mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "af0b684dbcb24061cc04e163ede149a7930e8cdf" }
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "59509d82b031eec0ce116c36064b8765e7ffbf04", features = ["host"] }
+mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "a15636c0bdc9d97be95da82190aff742fd7f4e30" }
 openlifa.openas         = "0.2.8"
-sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "71c079e5df2b8611c75c07585e13be7964214ffb", default-features = false, features = ["timeline"] }
+sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "93cb0f85c72580682dd60956612c2cfdd5ee2efd", default-features = false, features = ["timeline"] }
 meng.audio = { path = "../kernel/audio" }
 "meng.audio.timeline" = { path = "../kernel/audio/timeline" }
-omui.core = { git = "https://github.com/meng-engine/omui", rev = "c8aea1b55ab1cb255908c72813004e184650637d", default-features = false }
-omui.lang.ts = { git = "https://github.com/meng-engine/omui", rev = "c8aea1b55ab1cb255908c72813004e184650637d" }
-omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "c8aea1b55ab1cb255908c72813004e184650637d" }
-omui.ui.base = { git = "https://github.com/meng-engine/omui", rev = "c8aea1b55ab1cb255908c72813004e184650637d" }
-mrender = { git = "https://github.com/meng-engine/mrender", rev = "3930686eb784e4aff8f71bce6592123d7e491773" }
+omui.core = { git = "https://github.com/meng-engine/omui", rev = "ab0628d84fa8a8ef6d84e517eff33ccf272d1d60", default-features = false }
+omui.lang.ts = { git = "https://github.com/meng-engine/omui", rev = "ab0628d84fa8a8ef6d84e517eff33ccf272d1d60" }
+omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "ab0628d84fa8a8ef6d84e517eff33ccf272d1d60" }
+omui.ui.base = { git = "https://github.com/meng-engine/omui", rev = "ab0628d84fa8a8ef6d84e517eff33ccf272d1d60" }
+mrender = { git = "https://github.com/meng-engine/mrender", rev = "b593ec3cde49e5356bf28d61423ae641c9e0dd9c" }
 mcpplibs.os             = "0.4.23"
 
 [dev-dependencies]
 mcpplibs.mtest = "0.11.7"
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "af0b684dbcb24061cc04e163ede149a7930e8cdf" }  # mlibs.testing's scratch directories
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "a15636c0bdc9d97be95da82190aff742fd7f4e30" }  # mlibs.testing's scratch directories

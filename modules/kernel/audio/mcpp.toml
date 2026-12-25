@@ -65,25 +65,25 @@ design = { sources = ["src/design/*.cppm", "src/design/*.cpp"] }
 meng.matter = { path = "../matter", default-features = false }
 
 [feature-deps.space]
-mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "af0b684dbcb24061cc04e163ede149a7930e8cdf" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "a15636c0bdc9d97be95da82190aff742fd7f4e30" }
 
 [feature-deps.design]
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "f0db336e05a6a66827c82e29d286b509516493fe", features = ["code"] }
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "59509d82b031eec0ce116c36064b8765e7ffbf04", features = ["code"] }
 openlifa.openas = "0.2.8"
 
 [dependencies]
-mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "af0b684dbcb24061cc04e163ede149a7930e8cdf" }
-mlibs.signal = { git = "https://github.com/meng-engine/mlibs", rev = "af0b684dbcb24061cc04e163ede149a7930e8cdf" }  # WAV files read and written (one reader: Meng Studio imports with it)
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "af0b684dbcb24061cc04e163ede149a7930e8cdf" }
-mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "af0b684dbcb24061cc04e163ede149a7930e8cdf", features = ["reader"] }
-mlibs.xdef = { git = "https://github.com/meng-engine/mlibs", rev = "af0b684dbcb24061cc04e163ede149a7930e8cdf" }  # a snapshot's format checked first (D-209)
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "a15636c0bdc9d97be95da82190aff742fd7f4e30" }
+mlibs.signal = { git = "https://github.com/meng-engine/mlibs", rev = "a15636c0bdc9d97be95da82190aff742fd7f4e30" }  # WAV files read and written (one reader: Meng Studio imports with it)
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "a15636c0bdc9d97be95da82190aff742fd7f4e30" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "a15636c0bdc9d97be95da82190aff742fd7f4e30", features = ["reader"] }
+mlibs.xdef = { git = "https://github.com/meng-engine/mlibs", rev = "a15636c0bdc9d97be95da82190aff742fd7f4e30" }  # a snapshot's format checked first (D-209)
 nlohmann.json       = "3.12.0"
 # omui-music's command line (the tool target).
 mcpplibs.cmdline    = { version = "0.7.0", features = ["agent-skills"] }
 mcpplibs.os         = "0.4.23"
 
 [build-dependencies]
-mlibs.build = { git = "https://github.com/meng-engine/mlibs", rev = "af0b684dbcb24061cc04e163ede149a7930e8cdf", host-module = true }  # typescript/ carried
+mlibs.build = { git = "https://github.com/meng-engine/mlibs", rev = "a15636c0bdc9d97be95da82190aff742fd7f4e30", host-module = true }  # typescript/ carried
 
 [test]
 features = ["matter", "space", "design"]
@@ -91,7 +91,7 @@ features = ["matter", "space", "design"]
 [dev-dependencies]
 mcpplibs.mtest = "0.11.7"
 # tests/design_test.cpp: the subject `sound` through the design contract.
-meng.agent.cts = { git = "https://github.com/meng-engine/magent", rev = "f0db336e05a6a66827c82e29d286b509516493fe" }
+meng.agent.cts = { git = "https://github.com/meng-engine/magent", rev = "59509d82b031eec0ce116c36064b8765e7ffbf04" }
 # tests/matter_test.cpp: the standard definition, read, with the pack of acoustics over it.
 meng.matter = { path = "../matter" }
 # tests/bodies_test.cpp: bodies land and are heard by their material (M6.5 T5.4).
