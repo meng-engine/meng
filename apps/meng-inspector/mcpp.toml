@@ -33,16 +33,16 @@ sources = ["src/*.cppm", "src/*.cpp", "src/cellular/*.cppm", "src/cellular/*.cpp
 
 [dependencies]
 mcpplibs.cmdline = "0.7.0"
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "79b79ecb01088c548707099871c629c35142f268" }
-meng.agent.control = { git = "https://github.com/meng-engine/magent", rev = "253b22cf29efc1bc31fe3d88cc171c83502d2eda" }
-omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "bbc9f01dae240580df654b1d894c25ede2b68eef" }
-mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "79b79ecb01088c548707099871c629c35142f268" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "af0b684dbcb24061cc04e163ede149a7930e8cdf" }
+meng.agent.control = { git = "https://github.com/meng-engine/magent", rev = "f0db336e05a6a66827c82e29d286b509516493fe" }
+omui.sdk = { git = "https://github.com/meng-engine/omui", rev = "c8aea1b55ab1cb255908c72813004e184650637d" }
+mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "af0b684dbcb24061cc04e163ede149a7930e8cdf" }
 meng.cellular = { path = "../../modules/kernel/cellular" }
 "meng.cellular.present" = { path = "../../modules/kernel/cellular/present" }
 # The motion workbench reads, draws and tunes hanim's animation documents.
-sunrisepeak.hanim.studio = { git = "https://github.com/Sunrisepeak/hanim", rev = "1dcccd1fcba1bf63dc41791780fcb7b8f31d24f1" }
+sunrisepeak.hanim.studio = { git = "https://github.com/Sunrisepeak/hanim", rev = "71c079e5df2b8611c75c07585e13be7964214ffb" }
 mcpplibs.os = "0.4.23"
-mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "79b79ecb01088c548707099871c629c35142f268" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "af0b684dbcb24061cc04e163ede149a7930e8cdf" }
 
 [dev-dependencies]
 mcpplibs.mtest = "0.11.7"
