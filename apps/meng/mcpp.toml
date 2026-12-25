@@ -29,29 +29,29 @@ main = "src/main.cpp"
 sources = ["src/*.cppm", "src/*.cpp"]
 
 [dependencies]
-mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "a15636c0bdc9d97be95da82190aff742fd7f4e30" }  # every script it shows carried with it (D-214)
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "59509d82b031eec0ce116c36064b8765e7ffbf04", features = ["host"] }
+mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "5f7492695a1bcd710564e242b8bd300941846912" }  # every script it shows carried with it (D-214)
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "8da498645abac11aa0970d14e039ec9b7caa1cfe", features = ["host"] }
 # The toolkits above it (gongfu's studio, Meng Studio), found at run time in the project's graph (D-305, D-313).
-mlibs.project = { git = "https://github.com/meng-engine/mlibs", rev = "a15636c0bdc9d97be95da82190aff742fd7f4e30" }
-omui.cli = { git = "https://github.com/meng-engine/omui", rev = "ab0628d84fa8a8ef6d84e517eff33ccf272d1d60" }
-sunrisepeak.hanim.studio = { git = "https://github.com/Sunrisepeak/hanim", rev = "93cb0f85c72580682dd60956612c2cfdd5ee2efd" }
-"mrender.film" = { git = "https://github.com/meng-engine/mrender", rev = "b593ec3cde49e5356bf28d61423ae641c9e0dd9c" }      # what a film's animations are drawn on (src/animation.cpp)
-"mrender.rhi.sdl" = { git = "https://github.com/meng-engine/mrender", rev = "b593ec3cde49e5356bf28d61423ae641c9e0dd9c" }
-mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "a15636c0bdc9d97be95da82190aff742fd7f4e30" }
-"mrender.tool" = { git = "https://github.com/meng-engine/mrender", rev = "b593ec3cde49e5356bf28d61423ae641c9e0dd9c" }
+mlibs.project = { git = "https://github.com/meng-engine/mlibs", rev = "5f7492695a1bcd710564e242b8bd300941846912" }
+omui.cli = { git = "https://github.com/meng-engine/omui", rev = "abd6d627f4d620cdd14bba8df89e9426628361b3" }
+sunrisepeak.hanim.studio = { git = "https://github.com/Sunrisepeak/hanim", rev = "219dfb95bc1d2e3f2f50da5fb0a79b08c7c8d603" }
+"mrender.film" = { git = "https://github.com/meng-engine/mrender", rev = "37ce6919b78bbf8c9d546d12ab84b6cbdd27f823" }      # what a film's animations are drawn on (src/animation.cpp)
+"mrender.rhi.sdl" = { git = "https://github.com/meng-engine/mrender", rev = "37ce6919b78bbf8c9d546d12ab84b6cbdd27f823" }
+mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "5f7492695a1bcd710564e242b8bd300941846912" }
+"mrender.tool" = { git = "https://github.com/meng-engine/mrender", rev = "37ce6919b78bbf8c9d546d12ab84b6cbdd27f823" }
 meng.audition = { path = "../../modules/audition" }
 # films (films.cpp, animation.cpp): the video toolkit with omui's sources — a view's frames on a headless host, its
 # data kinds — and hanim's: an animation document's frames
 meng.video = { path = "../../modules/kernel/video" }
 "meng.video.tool" = { path = "../../modules/kernel/video/tool" }
-omui.core = { git = "https://github.com/meng-engine/omui", rev = "ab0628d84fa8a8ef6d84e517eff33ccf272d1d60", default-features = false }
-omui.viewdoc = { git = "https://github.com/meng-engine/omui", rev = "ab0628d84fa8a8ef6d84e517eff33ccf272d1d60" }
-omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "ab0628d84fa8a8ef6d84e517eff33ccf272d1d60" }
-omui.lang.ts = { git = "https://github.com/meng-engine/omui", rev = "ab0628d84fa8a8ef6d84e517eff33ccf272d1d60" }
-omui.ui.base = { git = "https://github.com/meng-engine/omui", rev = "ab0628d84fa8a8ef6d84e517eff33ccf272d1d60" }
-omui.ui.markdown = { git = "https://github.com/meng-engine/omui", rev = "ab0628d84fa8a8ef6d84e517eff33ccf272d1d60" }
-mrender = { git = "https://github.com/meng-engine/mrender", rev = "b593ec3cde49e5356bf28d61423ae641c9e0dd9c", default-features = false }
-mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "a15636c0bdc9d97be95da82190aff742fd7f4e30" }
+omui.core = { git = "https://github.com/meng-engine/omui", rev = "abd6d627f4d620cdd14bba8df89e9426628361b3", default-features = false }
+omui.viewdoc = { git = "https://github.com/meng-engine/omui", rev = "abd6d627f4d620cdd14bba8df89e9426628361b3" }
+omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "abd6d627f4d620cdd14bba8df89e9426628361b3" }
+omui.lang.ts = { git = "https://github.com/meng-engine/omui", rev = "abd6d627f4d620cdd14bba8df89e9426628361b3" }
+omui.ui.base = { git = "https://github.com/meng-engine/omui", rev = "abd6d627f4d620cdd14bba8df89e9426628361b3" }
+omui.ui.markdown = { git = "https://github.com/meng-engine/omui", rev = "abd6d627f4d620cdd14bba8df89e9426628361b3" }
+mrender = { git = "https://github.com/meng-engine/mrender", rev = "37ce6919b78bbf8c9d546d12ab84b6cbdd27f823", default-features = false }
+mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "5f7492695a1bcd710564e242b8bd300941846912" }
 mcpplibs.os           = "0.4.23"
 
 [test]
