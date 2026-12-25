@@ -4,6 +4,7 @@ module meng.matter.lab:text;
 import std;
 import nlohmann.json;
 import meng.agent;
+import mlibs.json;
 
 namespace meng::matter::lab {
 
@@ -18,6 +19,11 @@ using meng::agent::json_text;  // a string as JSON
 // down to `depth` levels; ends in a newline.
 [[nodiscard]] std::string rows_text(const Json& value, int depth);
 
+// Where a problem of a composed snapshot is, in the sources: "/matter/materials/wood/ignition" →
+// "materials/wood.json /ignition"; and the first few problems said so, a `;` between.
+[[nodiscard]] std::string where_of(std::string_view pointer);
+[[nodiscard]] std::string problems_text(std::span<const mlibs::json::Problem> problems);
+
 // What a path is a source of.
 enum class Source : std::uint8_t { none, material, laws, channels, columns, look, scene };
 [[nodiscard]] Source source_of(std::string_view path) noexcept;
@@ -26,7 +32,4 @@ enum class Source : std::uint8_t { none, material, laws, channels, columns, look
 [[nodiscard]] std::string material_path(std::string_view name);
 // A name a law's expression can say: a letter or _, then letters, digits, _.
 [[nodiscard]] bool is_name(std::string_view text) noexcept;
-// A path as UTF-8 text, with `/` between its parts.
-[[nodiscard]] std::string utf8(const std::filesystem::path& path);
-
 }  // namespace meng::matter::lab

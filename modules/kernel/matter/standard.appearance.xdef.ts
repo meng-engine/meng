@@ -6,7 +6,7 @@
 // 1600 K, not because anyone wrote that lava glows — and a material added tomorrow does too.
 //
 // Its JSON snapshot, standard.appearance.xdef.json, is what the kernel reads:
-//   xdef snapshot modules/projects/meng/kernel/matter/standard.appearance.xdef.ts --write
+//   xdef snapshot modules/projects/meng/modules/kernel/matter/standard.appearance.xdef.ts --write
 import { defineAppearance } from "omui/define";
 
 export default defineAppearance({

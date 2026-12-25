@@ -24,15 +24,16 @@ agent = { library = "a container reader and writer: a function of the bytes give
 kind = "lib"
 
 [build]
-sources  = ["src/*.cppm", "src/native/*.cpp"]
+sources  = ["src/*.cppm", "src/*.cpp", "src/native/*.cpp"]
 cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 
 [dependencies]
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "b04cc1eb376351ae71844d1c42dc1cdc530b721d" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
 meng.video = { path = ".." }
+mlibs.signal = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }  # a WAV laid under a film
 mcpplibs.mwrap.libvpx = "1.17.0"
 mcpplibs.mwrap.opus   = "1.6.1"
 
 [dev-dependencies]
-mcpplibs.mtest = "0.11.6"
-sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "e456c27f61fd2cfa4beee35a8d931e9d62a1360c", default-features = false }
+mcpplibs.mtest = "0.11.7"
+sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "03e974376ea0ecce2d51db7ed083dfdb05ebf524", default-features = false }

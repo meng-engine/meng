@@ -24,11 +24,11 @@ sources = ["src/*.cppm", "src/*.cpp"]
 cxxflags = ["-fno-fast-math", "-ffp-contract=off", "-O2"]
 
 [dependencies]
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "b04cc1eb376351ae71844d1c42dc1cdc530b721d" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
 # The numbers an exchange chooses by (mix32: what a shader computes alike).
-mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "b04cc1eb376351ae71844d1c42dc1cdc530b721d" }
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
 # The host's parallel-for a step may be given (FunctionRef: no allocation, no thread of the kernel's own).
-mlibs.memory = { git = "https://github.com/meng-engine/mlibs", rev = "b04cc1eb376351ae71844d1c42dc1cdc530b721d" }
+mlibs.memory = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
 
 # The field as an agent's subject (src/agent/, module meng.cellular.agent; D-174): its frames on the
 # clock and history library, its operations through the agent kernel. A feature, so that the kernel alone
@@ -65,11 +65,11 @@ matter-agent = { implies = ["agent", "matter", "verbs"], sources = ["src/matter/
 world-agent = { implies = ["matter-agent", "rigid"], sources = ["src/rigid/agent/*.cppm", "src/rigid/agent/*.cpp"] }
 
 [feature-deps.agent]
-mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "b04cc1eb376351ae71844d1c42dc1cdc530b721d" }
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "1bc1cc15d06c5bed0b92de66c6a75c3084681190" }
-"meng.agent.control" = { git = "https://github.com/meng-engine/magent", rev = "1bc1cc15d06c5bed0b92de66c6a75c3084681190" }
-mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "b04cc1eb376351ae71844d1c42dc1cdc530b721d" }
-openlifa.openas  = "0.2.1"
+mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "128bfacf1e7f2d4217e7d1846bfd10641ccb9c7e" }
+"meng.agent.control" = { git = "https://github.com/meng-engine/magent", rev = "128bfacf1e7f2d4217e7d1846bfd10641ccb9c7e" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
+openlifa.openas  = "0.2.8"
 
 [feature-deps.matter]
 meng.matter = { path = "../matter", default-features = false }
@@ -77,9 +77,9 @@ meng.matter = { path = "../matter", default-features = false }
 [feature-deps.rigid]
 meng.dynamics = { path = "../dynamics", features = ["rigid"] }
 # A world of matter as a value (a copy a branch): its `Branching`.
-mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "b04cc1eb376351ae71844d1c42dc1cdc530b721d" }
+mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
 
 [dev-dependencies]
-mcpplibs.mtest = "0.11.6"
-mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "b04cc1eb376351ae71844d1c42dc1cdc530b721d" }
-mlibs.cts = { git = "https://github.com/meng-engine/mlibs", rev = "b04cc1eb376351ae71844d1c42dc1cdc530b721d" }
+mcpplibs.mtest = "0.11.7"
+mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
+mlibs.cts = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }

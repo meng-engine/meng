@@ -3,6 +3,7 @@
 module meng.matter.lab;
 
 import std;
+import mcpplibs.os;
 import openas;
 import nlohmann.json;
 import meng.agent;
@@ -62,6 +63,16 @@ std::expected<void, std::string> set_material(Texts& texts, std::string_view nam
     return counts;
 }
 
+// A change of the design as the book of changes says it.
+[[nodiscard]] std::string_view change_kind(meng::agent::DesignChange::Kind kind) noexcept {
+    switch (kind) {
+        case meng::agent::DesignChange::Kind::added: return "insert";
+        case meng::agent::DesignChange::Kind::removed: return "remove";
+        case meng::agent::DesignChange::Kind::moved: return "move";
+        default: return "set";
+    }
+}
+
 }  // namespace
 
 void Lab::operate(std::string_view operation, const meng::agent::Request& request, meng::agent::Answer& answer) {
@@ -84,8 +95,12 @@ void Lab::operate(std::string_view operation, const meng::agent::Request& reques
         return node ? parsed(node.dump()) : std::nullopt;
     };
 
-    // A change of the sources made what runs, kept as a commit with its picture, answered with what it did.
-    const auto change = [&](const Texts& next, std::string message, std::optional<std::int64_t> position = std::nullopt) {
+    // A change of the sources made what runs, kept as a commit with its picture, answered with what it did; what it
+    // changed in the design told by address (the book of changes), and `undo` the request that takes it back.
+    const auto change = [&](const Texts& next, std::string message, std::optional<std::int64_t> position = std::nullopt, std::string undo = {}) {
+        std::optional<meng::agent::DesignState> before;
+        if (auto read = meng::agent::read_state(*this)) before = std::move(*read);
+        const Texts previous = texts();
         auto changed = change_to(next, position);
         if (!changed) return answer.fail(changed.error().code, changed.error().text);
         if (changed->starts_with("{\"changed\":[]")) return answer.data(*changed);
@@ -93,7 +108,18 @@ void Lab::operate(std::string_view operation, const meng::agent::Request& reques
         if (!commit) return answer.fail(openas::error_code::failed, commit.error());
         operations_.shown_commit.clear();
         picture_head();
-        answer.data(with(std::move(*changed), std::format("\"commit\":{}", operations_.said(*commit))));
+        if (before)
+            if (const auto after = meng::agent::read_state(*this))
+                for (const meng::agent::DesignChange& one : meng::agent::diff(*before, *after))
+                    answer.changed(one.address, one.property, change_kind(one.kind), one.kind == meng::agent::DesignChange::Kind::changed ? one.after : std::string());
+        if (!undo.empty()) answer.undo(undo);
+        answer.data(with(std::move(*changed), std::format("\"commit\":{},\"lines\":{}", operations_.said(*commit), meng::agent::changed_lines_json(previous, texts()))));
+    };
+    // What takes a source back as it is now: its text again, or, not there now, its removal.
+    const auto source_back = [&](const Texts& now, const std::string& path) {
+        const auto found = now.find(path);
+        return found == now.end() ? Json{{"op", "lab.edit"}, {"path", path}, {"remove", true}}.dump()
+                                  : Json{{"op", "lab.edit"}, {"path", path}, {"text", found->second}}.dump();
     };
     const auto message_or = [&](std::string otherwise) { return said("intent").value_or(std::move(otherwise)); };
 
@@ -114,7 +140,7 @@ void Lab::operate(std::string_view operation, const meng::agent::Request& reques
             return std::format("{{\"lab\":{},\"sources\":{},\"world\":{{\"shape\":[{},{}],\"filled\":{},\"steps\":{},\"frame\":{},\"materials\":{},\"laws\":{}}},"
                                "\"history\":{{\"branch\":{},\"commit\":{},\"uncommitted\":{}}},\"claims\":{},"
                                "\"beside\":\"matter.* reads and edits what is there and says why; field.* keeps time; frame.* is the picture\"}}",
-                               json_text(utf8(directory_.filename())), sources_said, shape_.width, shape_.height, json_text(filled_), steps(), world_.field->frame(),
+                               json_text(mcpplibs::os::fs::generic_utf8(directory_.filename())), sources_said, shape_.width, shape_.height, json_text(filled_), steps(), world_.field->frame(),
                                world_.matter->program().materials().size(), world_.matter->program().laws().size(), json_text(history_.head_branch()),
                                json_text(operations_.shown_now()), uncommitted, claimed);
         };
@@ -138,19 +164,27 @@ void Lab::operate(std::string_view operation, const meng::agent::Request& reques
     }
     if (operation == "lab.edit") {
         const auto path = said("path");
-        if (!path || source_of(*path) == Source::none)
+        if (!path || lab::source_of(*path) == Source::none)
             return invalid("`path` is a source's: materials/<name>.json, laws.json, look.json, scene.json, channels.json or columns.json");
         Texts next = texts();
         const bool there = next.contains(*path);
+        const std::string back = source_back(next, *path);
         if (flag("remove")) {
             if (!there) return answer.fail(openas::error_code::not_found, std::format("{} is not among the sources", *path));
             next.erase(*path);
-            return change(next, message_or(std::format("{} removed", *path)));
+            return change(next, message_or(std::format("{} removed", *path)), std::nullopt, back);
         }
-        const auto text = said("text");
-        if (!text || text->empty()) return invalid("`text` is the source's whole text (or `remove`: true takes it away)");
+        // The whole text, or one stretch of the source there is.
+        auto text = said("text");
+        if (const auto find = said("find"), put = said("put"); find || put) {
+            if (!find || !put || !there) return invalid("`find` and `put`, both texts, change one stretch of the source at `path`, which is there");
+            auto made = meng::agent::with_stretch(next.at(*path), *find, *put);
+            if (!made) return invalid(std::format("{}: {}", *path, made.error()));
+            text = std::move(*made);
+        }
+        if (!text || text->empty()) return invalid("`text` is the source's whole text (or `find` and `put` one stretch of it, or `remove`: true takes it away)");
         next[*path] = *text;
-        return change(next, message_or(std::format("{} {}", *path, there ? "edited" : "added")));
+        return change(next, message_or(std::format("{} {}", *path, there ? "edited" : "added")), std::nullopt, back);
     }
     if (operation == "lab.material") {
         const auto name = said("name");
@@ -158,17 +192,18 @@ void Lab::operate(std::string_view operation, const meng::agent::Request& reques
         Texts next = texts();
         const std::string path = material_path(*name);
         const bool there = next.contains(path);
+        const std::string back = source_back(next, path);
         if (flag("remove")) {
             if (!there) return answer.fail(openas::error_code::not_found, std::format("`{}` is no material of the design", *name));
             next.erase(path);
-            return change(next, message_or(std::format("material `{}` removed", *name)));
+            return change(next, message_or(std::format("material `{}` removed", *name)), std::nullopt, back);
         }
         const auto properties = json_of("properties");
         if (!properties) return invalid("`properties` is {property: value, …} (or `remove`: true takes the row away)");
         if (auto set = set_material(next, *name, *properties); !set) return invalid(set.error());
         std::string keys;
         for (auto member = properties->begin(); member != properties->end(); ++member) keys += std::format("{}{}", keys.empty() ? "" : ", ", member.key());
-        return change(next, message_or(there ? std::format("material `{}`: {}", *name, keys) : std::format("material `{}` added", *name)));
+        return change(next, message_or(there ? std::format("material `{}`: {}", *name, keys) : std::format("material `{}` added", *name)), std::nullopt, back);
     }
     if (operation == "lab.law") {
         const auto name = said("name");
@@ -182,21 +217,29 @@ void Lab::operate(std::string_view operation, const meng::agent::Request& reques
         });
         if (flag("remove")) {
             if (found == laws.end()) return answer.fail(openas::error_code::not_found, std::format("`{}` is no law of the design", *name));
+            const std::string back = source_back(next, "laws.json");  // where it stood, too
             laws.erase(found);
             next["laws.json"] = inline_text(laws);
-            return change(next, message_or(std::format("law `{}` removed", *name)));
+            return change(next, message_or(std::format("law `{}` removed", *name)), std::nullopt, back);
         }
         const auto law = json_of("law");
         if (!law || !law->is_object()) return invalid("`law` is the law without its name: {when, add | take | set | raise | become, …} or {transfer, by | shift} (or `remove`: true)");
         Json entry = Json::object();
         entry["name"] = *name;
         for (auto member = law->begin(); member != law->end(); ++member)
-            if (member.key() != "name") entry[member.key()] = member.value();
+            if (member.key() != "name" && !member.value().is_null()) entry[member.key()] = member.value();  // null takes a member out
         const bool there = found != laws.end();
-        if (there) *found = std::move(entry);
-        else laws.push_back(std::move(entry));
+        std::string back = Json{{"op", "lab.law"}, {"name", *name}, {"remove", true}}.dump();
+        if (there) {
+            Json was = *found;
+            was.erase("name");
+            back = Json{{"op", "lab.law"}, {"name", *name}, {"law", std::move(was)}}.dump();
+            *found = std::move(entry);
+        } else {
+            laws.push_back(std::move(entry));
+        }
         next["laws.json"] = inline_text(laws);
-        return change(next, message_or(std::format("law `{}` {}", *name, there ? "changed" : "added")));
+        return change(next, message_or(std::format("law `{}` {}", *name, there ? "changed" : "added")), std::nullopt, back);
     }
     if (operation == "lab.try") {
         Texts next = texts();
@@ -310,10 +353,10 @@ void Lab::operate(std::string_view operation, const meng::agent::Request& reques
         const auto file = history_.keep_picture(*bytes);
         if (!file) return answer.fail(openas::error_code::failed, file.error());
         const int cell = scale ? static_cast<int>(scale) : options_.scale;
-        return answer.data(std::format("{{\"path\":{},\"size\":[{},{}],\"bytes\":{},\"steps\":{}}}", json_text(utf8(*file)), shape_.width * static_cast<std::uint32_t>(cell),
+        return answer.data(std::format("{{\"path\":{},\"size\":[{},{}],\"bytes\":{},\"steps\":{}}}", json_text(mcpplibs::os::fs::generic_utf8(*file)), shape_.width * static_cast<std::uint32_t>(cell),
                                        shape_.height * static_cast<std::uint32_t>(cell), bytes->size(), steps()));
     }
-    static constexpr std::array<std::string_view, 8> kept{"history", "commit", "branch", "switch", "revert", "diff", "merge", "tag"};
+    static constexpr std::array<std::string_view, 9> kept{"history", "commit", "branch", "switch", "revert", "diff", "merge", "tag", "offer"};
     if (operation.starts_with("lab.") && std::ranges::contains(kept, operation.substr(4))) {
         refused_ = openas::error_code::invalid_argument;
         auto ran = operations_.run(operation.substr(4), request.document->root(), actor);

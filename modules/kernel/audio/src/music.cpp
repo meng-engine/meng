@@ -18,6 +18,9 @@ bool space(char c) noexcept { return c == ' ' || c == '\t' || c == '\n' || c == 
 // "1/8 steps", "1/16 steps": what a step is, said in a problem.
 std::string steps_of(std::int32_t step) { return std::format("1/{} steps", whole_ticks / step); }
 
+// How far a pattern's text may run: its ticks are counted in 32 bits, and a step is 1024 notes long at most.
+constexpr std::int32_t longest_pattern = 4096 * whole_ticks;
+
 // The tick a step begins on, swung (every other step late).
 std::int32_t swung(std::int32_t tick, std::int32_t step, float swing) noexcept {
     if (swing <= 0 || (tick / step) % 2 == 0) return tick;
@@ -117,6 +120,10 @@ std::int32_t detail::read_notes(std::string_view text, std::int32_t step, std::i
             }
         }
         tick += steps * step;
+        if (tick > longest_pattern) {
+            problems.push_back({from, "the notes run past 4096 whole notes", "say it as patterns, each laid by a section"});
+            return 0;
+        }
     }
     if (stretch > 0 && tick == stretch) return problems.size() == before ? tick / bar : 0;  // a bar line at the end
     whole_bars(tick - stretch, bar, step, text.size(), stretch > 0 ? "the last stretch is" : "the notes are", problems);
@@ -146,22 +153,26 @@ std::int32_t detail::read_lane(std::string_view text, std::int32_t step, std::in
         }
         if (velocity > 0) out.push_back({swung(tick, step, swing), step, -1, -1, velocity, lane});
         tick += step;
+        if (tick > longest_pattern) {
+            problems.push_back({i, "the lane runs past 4096 whole notes", "say it as patterns, each laid by a section"});
+            return 0;
+        }
     }
     if (!(stretch > 0 && tick == stretch)) whole_bars(tick - stretch, bar, step, text.size(), stretch > 0 ? "the last stretch is" : "the lane is", problems);
     return problems.size() == before ? tick / bar : 0;
 }
 
-std::expected<Hits, std::vector<Problem>> hits(const Pattern& pattern, const Music& music) {
+std::expected<Hits, std::vector<mlibs::json::Problem>> hits(const Pattern& pattern, const Music& music) {
     std::vector<detail::TextProblem> problems;
     Hits h;
     const std::int32_t step = detail::step_ticks(pattern), bar = music.bar_ticks();
-    std::vector<Problem> out;
+    std::vector<mlibs::json::Problem> out;
     auto report = [&](std::string_view what) {
-        for (const auto& p : problems) out.push_back({std::format("pattern `{}`{}", pattern.name, what), 0, static_cast<int>(p.offset) + 1, p.message, p.hint});
+        for (const auto& p : problems) out.push_back({.file = std::format("pattern `{}`{}", pattern.name, what), .column = static_cast<std::size_t>(p.offset) + 1, .message = p.message, .hint = p.hint});
         problems.clear();
     };
     if (bar % step != 0) {
-        out.push_back({std::format("pattern `{}`", pattern.name), 0, 0, std::format("{} do not fill a bar of {}/{}", steps_of(step), music.meter[0], music.meter[1]), {}});
+        out.push_back({.file = std::format("pattern `{}`", pattern.name), .message = std::format("{} do not fill a bar of {}/{}", steps_of(step), music.meter[0], music.meter[1])});
         return std::unexpected(std::move(out));
     }
     if (!pattern.notes.empty()) {
@@ -179,8 +190,8 @@ std::expected<Hits, std::vector<Problem>> hits(const Pattern& pattern, const Mus
     for (std::size_t l = 0; l < lanes.size(); ++l) {
         if (lengths[l] == 0) continue;
         if (h.bars % lengths[l] != 0) {
-            out.push_back({std::format("pattern `{}` lane `{}`", pattern.name, pattern.lanes[l].instrument), 0, 0,
-                           std::format("its {} bars do not repeat into the pattern's {}", lengths[l], h.bars), "make the longest lane a multiple of the others"});
+            out.push_back({.file = std::format("pattern `{}` lane `{}`", pattern.name, pattern.lanes[l].instrument),
+                           .message = std::format("its {} bars do not repeat into the pattern's {}", lengths[l], h.bars), .hint = "make the longest lane a multiple of the others"});
             continue;
         }
         for (std::int32_t r = 0; r < h.bars / lengths[l]; ++r)

@@ -1,6 +1,6 @@
 # meng's packages
 
-One row a package, with its label (`maturity`, D-189). Each package's README is beside its sources. Two halves with omui between them (D-161): the kernels below the interface may be used by hanim and omui and never use the game layer or omui; the game layer above it runs headless, and only the bridge `meng.ui` knows omui (D-162).
+One row a package, with its label (`maturity`). Each package's README is beside its sources; the layers are in [design](design.md). Two halves with omui between them: the kernels below the interface may be used by hanim and omui and never use the game layer or omui; the game layer above it runs headless, and only the bridge `meng.ui` knows omui.
 
 ## The kernels
 
@@ -37,7 +37,7 @@ One row a package, with its label (`maturity`, D-189). Each package's README is 
 
 | Package | Label | What it is |
 |---|---|---|
-| [meng.cli](../tools/cli) | experimental | The total entry `meng`: one command and one MCP server over every project's toolkit |
-| [meng.inspector](../tools/inspector) | stable | The Inspector: a running application's tree, nodes, frame times, pipeline and time |
-| [meng.audition](../tools/audition) | experimental | A timeline's gain automation heard on a real bus and seen in a headless view |
+| [meng.cli](../apps/meng) | experimental | The total entry `meng`: one command and one MCP server over every project's toolkit |
+| [meng.inspector](../apps/meng-inspector) | stable | The Inspector: a running application's tree, nodes, frame times, pipeline and time |
+| [meng.audition](../modules/audition) | experimental | A timeline's gain automation heard on a real bus and seen in a headless view |
 | [meng.devtools](../tools/devtools) | stable | `meng-devtools`: the repositories' common commands for this repository |

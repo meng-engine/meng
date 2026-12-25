@@ -3,7 +3,7 @@
 // and takes part in all of it: copy this file, add a row.
 //
 // Its JSON snapshot, standard.matter.xdef.json, is what the kernel reads:
-//   xdef snapshot modules/projects/meng/kernel/matter/standard.matter.xdef.ts --write
+//   xdef snapshot modules/projects/meng/modules/kernel/matter/standard.matter.xdef.ts --write
 import { defineMatter } from "omui/define";
 
 export default defineMatter({

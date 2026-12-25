@@ -60,11 +60,6 @@ std::uint64_t mixed(std::uint64_t x) noexcept {
     return mlibs::math::mix64(x);
 }
 
-std::int64_t floor_div(std::int64_t a, std::int64_t b) noexcept {
-    const std::int64_t q = a / b;
-    return (a % b != 0 && ((a < 0) != (b < 0))) ? q - 1 : q;
-}
-
 }  // namespace
 
 struct Sequencer::Impl {
@@ -103,7 +98,7 @@ struct Sequencer::Impl {
 
     [[nodiscard]] std::int64_t sample(std::int64_t tick) const noexcept {
         // origin + floor(tick × num / den), split so that it cannot overflow.
-        const std::int64_t q = floor_div(tick, den), r = tick - q * den;
+        const std::int64_t q = mlibs::math::floor_div(tick, den), r = tick - q * den;
         return origin + q * num + r * num / den;
     }
 
@@ -220,8 +215,10 @@ struct Sequencer::Impl {
                 const auto steps = static_cast<std::int64_t>(p.gate.size());
                 for (std::size_t i = 0; i < n; ++i) {
                     const std::int64_t s = clock + static_cast<std::int64_t>(i) - origin;
-                    const std::int64_t q = floor_div(s, num), tick = q * den + (s - q * num) * den / num;
-                    const std::int64_t place = tick - floor_div(tick, bar_ticks) * bar_ticks;
+                    const std::int64_t q = mlibs::math::floor_div(s, num),
+                                       tick = q * den + (s - q * num) * den / num;
+                    const std::int64_t place =
+                        tick - mlibs::math::floor_div(tick, bar_ticks) * bar_ticks;
                     const double want = p.gate[static_cast<std::size_t>((place / gate_step) % steps)] ? 1.0 : 0.0;
                     p.gate_level += (want - p.gate_level) * gate_k;
                     p.left[i] = static_cast<float>(p.left[i] * p.gate_level);
@@ -249,13 +246,13 @@ struct Sequencer::Impl {
 Sequencer::Sequencer(std::unique_ptr<Impl> impl) : impl_(std::move(impl)) {}
 Sequencer::~Sequencer() = default;
 
-std::expected<std::shared_ptr<Sequencer>, std::vector<Problem>> Sequencer::attach(const Music& music, Mixer& mixer) {
+std::expected<std::shared_ptr<Sequencer>, std::vector<mlibs::json::Problem>> Sequencer::attach(const Music& music, Mixer& mixer) {
     auto m = std::make_unique<Impl>();
     m->music = music;
     m->rate = mixer.rate();
-    std::vector<Problem> problems;
+    std::vector<mlibs::json::Problem> problems;
     const std::string where = std::format("music `{}`", music.name);
-    auto problem = [&](std::string message, std::string hint = {}) { problems.push_back({where, 0, 0, std::move(message), std::move(hint)}); };
+    auto problem = [&](std::string message, std::string hint = {}) { problems.push_back({.file = where, .message = std::move(message), .hint = std::move(hint)}); };
     if (music.tempo <= 0 || music.meter[0] < 1 || music.meter[1] < 1 || whole_ticks % music.meter[1] != 0) {
         problem("its tempo or metre cannot be played", "tempo = 120, meter = [4, 4]");
         return std::unexpected(std::move(problems));
@@ -338,9 +335,12 @@ std::expected<std::shared_ptr<Sequencer>, std::vector<Problem>> Sequencer::attac
         return it == music.instruments.end() ? -1 : static_cast<std::int32_t>(it - music.instruments.begin());
     };
 
-    // Sections: each layer's pattern laid over its bars.
+    // Sections: each layer's pattern laid over its bars. All of them are held, so how many notes they lay is bounded.
+    constexpr std::size_t most_notes = 1'000'000;
+    std::size_t laid = 0;
     std::vector<double> lowest(music.instruments.size(), 1e9);
     for (const Section& sec : music.sections) {
+        if (laid > most_notes) break;
         Compiled c;
         c.bars = std::max(1, sec.bars);
         const std::int64_t end = c.bars * m->bar_ticks;
@@ -371,7 +371,7 @@ std::expected<std::shared_ptr<Sequencer>, std::vector<Problem>> Sequencer::attac
             const std::int32_t times = layer.times > 0 ? layer.times : (c.bars - layer.at + h->bars - 1) / h->bars;
             for (std::int32_t t = 0; t < times; ++t) {
                 const std::int64_t base = static_cast<std::int64_t>(layer.at + t * h->bars) * m->bar_ticks;
-                if (base >= end) break;
+                if (base >= end || (laid += h->hits.size()) > most_notes) break;
                 for (const Hit& hit : h->hits) {
                     const std::int64_t tick = base + hit.tick;
                     if (tick >= end) continue;
@@ -394,6 +394,7 @@ std::expected<std::shared_ptr<Sequencer>, std::vector<Problem>> Sequencer::attac
         }
         m->sections.push_back(std::move(c));
     }
+    if (laid > most_notes) problem(std::format("the piece's sections lay more than {} notes", most_notes), "fewer layers or `times`, or shorter sections");
     auto section_list = [&](const std::vector<std::string>& names, std::vector<std::int32_t>& out, std::string_view part) {
         for (const std::string& n : names) {
             const auto it = std::ranges::find(music.sections, n, &Section::name);
@@ -442,7 +443,7 @@ const Music& Sequencer::music() const noexcept { return impl_->music; }
 std::int64_t Sequencer::bar_sample(std::int64_t bar) const noexcept {
     const Impl& m = *impl_;
     const std::int64_t tick = bar * m.bar_ticks;
-    const std::int64_t q = floor_div(tick, m.den), r = tick - q * m.den;
+    const std::int64_t q = mlibs::math::floor_div(tick, m.den), r = tick - q * m.den;
     return m.start_at.load(std::memory_order_relaxed) + q * m.num + r * m.num / m.den;
 }
 
@@ -451,17 +452,17 @@ void Sequencer::render(std::int64_t clock, std::int32_t frames, std::span<const 
     impl_->render(clock, frames, buses);
 }
 
-std::expected<MusicRender, std::vector<Problem>> render_music(const Music& music, double seconds, std::span<const Cue> cues, std::span<const std::string> solo,
+std::expected<MusicRender, std::vector<mlibs::json::Problem>> render_music(const Music& music, double seconds, std::span<const Cue> cues, std::span<const std::string> solo,
                                                               Options options) {
     Mixer mixer(options);
     auto s = Sequencer::attach(music, mixer);
     if (!s) return std::unexpected(std::move(s.error()));
     Sequencer& seq = **s;
     if (!solo.empty()) {
-        std::vector<Problem> problems;
+        std::vector<mlibs::json::Problem> problems;
         for (const std::string& name : solo)
             if (std::ranges::find(music.instruments, name, &Instrument::name) == music.instruments.end())
-                problems.push_back({std::format("music `{}`", music.name), 0, 0, std::format("`{}` is not one of its instruments", name), {}});
+                problems.push_back({.file = std::format("music `{}`", music.name), .message = std::format("`{}` is not one of its instruments", name)});
         if (!problems.empty()) return std::unexpected(std::move(problems));
         for (const Instrument& in : music.instruments) seq.mute(in.name, std::ranges::find(solo, in.name) == solo.end());
     }

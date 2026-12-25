@@ -16,21 +16,23 @@ export default defineOps({
     {
       name: "world.observe",
       effect: "read",
-      summary: "What a player on this tier is shown at this frame, with the frame and the state's hash",
+      summary: "What a player on this tier is shown at this frame, with the frame and the state's hash; from a seat, what its sitter is shown (a person's view, or the senses of the one it drives)",
+      params: [{ name: "seat", type: "string", doc: "a seat of the game (`world.state` lists them): its view (the first seat's when none)", optional: true }],
       result: "json",
     },
     {
       name: "world.state",
       effect: "read",
-      summary: "The frame, the state's hash, whether the game is over, and the frames it can be sought within",
+      summary: "The frame, the state's hash, whether the game is over, the frames it can be sought within, its pace (live, lockstep, turns) and its seats with who sits in each",
       result: "json",
     },
     {
       name: "world.act",
       next: [{ why: "play steps on: the action shows from `effective`", request: { op: "world.step" } }, { why: "read what a player is shown now", request: { op: "world.observe" } }],
       effect: "reversible",
-      summary: "A player's actions, as a person's: the state shows them from `effective`, no sooner than the tier's reaction after `seen`, and they hold until the next",
+      summary: "A player's actions, as a person's: the state shows them from `effective`, no sooner than the tier's reaction after `seen`, and they hold until the next. From a seat its sitter alone acts; naming none, the first seat, while no one else sits in it",
       params: [
+        { name: "seat", type: "string", doc: "the seat it acts from, sat in through `sit` (the first seat when none)", optional: true },
         { name: "seen", type: "integer", doc: "the frame they were decided on (the latest played when none is given)", optional: true },
         { name: "buttons", type: "json", doc: "the buttons held, by index: [0] (what each is, where the game says: `controls` in the answer of world.state)", optional: true },
         { name: "axis", type: "json", doc: "up to four axes, each -1 to 1: [1] (what each is, where the game says: `controls` in the answer of world.state)", optional: true },
@@ -43,7 +45,7 @@ export default defineOps({
       name: "world.step",
       next: [{ why: "read what a player is shown now", request: { op: "world.observe" } }],
       effect: "reversible",
-      summary: "Plays steps; only where the agent steps the game (an owner's clock refuses it)",
+      summary: "Plays steps; only where the agent steps the game (an owner's clock refuses it). A game at the pace lockstep stops where a seated participant has not acted for the next step, turns where the seat whose turn it is has not: the answer's `waiting` says for whom",
       params: [
         { name: "steps", type: "integer", doc: "how many (1 when none is given)", optional: true },
         { name: "watch", type: "string", doc: "a place in what the player is shown, read as the steps go by: a JSON pointer into the view (\"/score\"; \"\" is the whole view). The answer's `watched` is [{frame, value}]", optional: true },
@@ -71,6 +73,7 @@ export default defineOps({
       summary: "What would be if given actions were given now: the future's view and hash some steps ahead — the actions taking effect as the tier's reaction allows, as `world.act` would have them; the game itself untouched",
       params: [
         { name: "steps", type: "integer", doc: "how far ahead (1 when none is given)", optional: true },
+        { name: "seat", type: "string", doc: "the seat the actions would come from, one the asker sits in (the first seat when none)", optional: true },
         { name: "buttons", type: "json", doc: "held from when the action takes effect, pressed as it does", optional: true },
         { name: "axis", type: "json", optional: true },
         { name: "pointer", type: "json", space: "plane", optional: true },
@@ -81,12 +84,56 @@ export default defineOps({
       result: "json",
       cost: "bounded",
     },
+    {
+      name: "world.inputs",
+      next: [{ why: "play it again from the first step and compare", request: { op: "world.replay" } }],
+      examples: [{ since: 0 }],
+      effect: "read",
+      summary: "An episode's record: every seat's actions by the step they took effect at, with who gave each — what an evaluation keeps",
+      params: [
+        { name: "since", type: "integer", doc: "from this step (0 when none is given)", optional: true },
+        { name: "limit", type: "integer", doc: "at most this many (1000 when none is given)", optional: true },
+      ],
+      result: "json",
+      cost: "bounded",
+    },
+    {
+      name: "world.replay",
+      examples: [{}],
+      effect: "read",
+      summary: "The game played again through each step's recorded input — no one seated, no agent asked — from its first state when its host keeps every step, else from the earliest frame kept, to a frame: its hash, and at the frame it is at, whether it is the same bits",
+      params: [{ name: "to", type: "integer", doc: "the frame to play to (where the game is when none is given)", optional: true }],
+      result: "json",
+      cost: "bounded",
+    },
   ],
   tiers: [
-    { name: "human", doc: "As a person plays: shown what is drawn, a tenth of a second's reaction, ten actions a second.", view: "drawn", reaction_ms: 100, actions_per_second: 10, operations: ["world.observe", "world.state", "world.act", "world.step", "world.seek", "world.branch"] },
-    { name: "assist", doc: "Privileged: shown everything, no reaction time, no limit.", view: "full", reaction_ms: 0, actions_per_second: 0, operations: ["world.observe", "world.state", "world.act", "world.step", "world.seek", "world.branch"] },
+    { name: "human", doc: "As a person plays: shown what is drawn, a tenth of a second's reaction, ten actions a second.", view: "drawn", reaction_ms: 100, actions_per_second: 10, operations: ["world.observe", "world.state", "world.act", "world.step", "world.seek", "world.branch", "world.inputs", "world.replay"] },
+    { name: "assist", doc: "Privileged: shown everything, no reaction time, no limit.", view: "full", reaction_ms: 0, actions_per_second: 0, operations: ["world.observe", "world.state", "world.act", "world.step", "world.seek", "world.branch", "world.inputs", "world.replay"] },
   ],
   tasks: [
+    {
+      name: "take-a-seat",
+      summary: "Sit in a seat of the game and play from it: a player's slot or a character's, the same way",
+      doc: "`seats` with `subject: \"world\"` lists the game's seats: what each shows its sitter (`player`, or `senses`: what the one it drives perceives), its tier, who may sit and who does. `sit` takes one for a while (renew it by sitting again); then `world.act` and `world.observe` name it with `seat`. Under the pace lockstep the game waits for every seated participant each step; `leave` lets the seat go.",
+      steps: [
+        { op: "world.state" },
+        { op: "world.observe" },
+      ],
+    },
+    {
+      name: "evaluate-in-lockstep",
+      summary: "An evaluation: the world waits for its seated participants (pace lockstep), each looks from its seat and acts, the step is played; the episode's record replays to the same bits without them",
+      doc: "Under the pace lockstep (`world.play` with `pace: \"lockstep\"`) a step is played once every occupied seat has acted for it; `world.step` answers `waiting` with the seats it waits for. Look from a seat (`world.observe` with `seat`), act from it (`world.act`), step. `world.inputs` is the episode's record — who did what at which step — and `world.replay` plays the game again from its first state through it, with no one seated: the same hash is the evaluation reproduced.",
+      steps: [
+        { op: "world.state" },
+        { op: "world.observe" },
+        { op: "world.act", axis: [1] },
+        { op: "world.step" },
+        { op: "world.inputs" },
+        { op: "world.replay" },
+      ],
+    },
     {
       name: "look-at-the-game",
       summary: "Read what a player is shown and where the game's time is",

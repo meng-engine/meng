@@ -13,10 +13,10 @@
 // nanoseconds; the sound is Opus at 48 kHz in 20 ms packets, its encoder's
 // look-ahead given as the track's codec delay and the last packet's padding
 // as its discard padding, so a player hears exactly the samples that went in,
-// from the first frame's time. Everything is single-threaded unless asked
-// otherwise: one thread gives the same video bytes on every platform (libvpx's
-// portable C); Opus is floating point, so the sound is compared within a
-// tolerance rather than to the bit.
+// from the first frame's time. The pictures are encoded in runs, several at
+// once: the same video bytes on every platform and any number of threads
+// (libvpx's portable C, a thread an encoder); Opus is floating point, so the
+// sound is compared within a tolerance rather than to the bit.
 export module meng.video.webm;
 
 import std;
@@ -31,7 +31,10 @@ struct WebmOptions {
     bool realtime = false;       // libvpx's real-time mode (with speed 5–9: the fastest encodes)
     bool lossless = false;       // every pixel of the Y'CbCr picture kept
     int  keyframes = 0;          // at most this many frames between key frames (0: libvpx's default)
-    int  threads = 1;            // >1: tile columns and row multithreading (the bytes may differ by machine)
+    // How many threads encode the pictures (0: nine cores in ten): runs of them at once, each by a VP9 encoder of its own,
+    // and in each the picture's columns. A run is a shot's (`Format::cuts`), of 128 frames at the most, and the columns are
+    // the picture's: the bytes are the same however many.
+    int  threads = 0;
     int  audio_bitrate = 128;    // Opus, kb/s
     // The sound alone (a `.weba`: what a page plays beside its own pictures): no VP9, no video track; the frames
     // given are not looked at, their samples are encoded.
@@ -85,6 +88,24 @@ struct DecodedWebm {
     std::string               video_codec, audio_codec;
     bool                      bt709 = false, limited_range = false;  // what the Colour element says
 };
-[[nodiscard]] std::expected<DecodedWebm, std::string> decode_webm(std::span<const std::byte> file);
+// What of a file is read back, for a film longer than its frames fit in memory: the pictures handed on one by one as
+// they are decoded (`each`; false: enough) instead of kept, from the last whole picture at or before `from_ns`; and
+// whether the sound is.
+struct WebmReading {
+    std::function<bool(Yuv420&& picture, std::int64_t at_ns)> each;
+    std::int64_t from_ns = 0;
+    bool         sound = true;
+};
+[[nodiscard]] std::expected<DecodedWebm, std::string> decode_webm(std::span<const std::byte> file, const WebmReading& reading = {});
+// A recording to lay under a film (soundtrack's SoundReader): a WAV, or the sound of a WebM (Opus).
+[[nodiscard]] std::expected<Heard, std::string> read_sound(const std::filesystem::path& file);
+// What a file says of itself, nothing decoded: its size, its codecs, its length, its sound's rate and channels, and
+// how many pictures it holds.
+struct WebmFacts {
+    std::int32_t width = 0, height = 0, rate = 0, channels = 0;
+    std::int64_t frames = 0, duration_ns = 0;
+    std::string  video_codec, audio_codec;
+};
+[[nodiscard]] std::expected<WebmFacts, std::string> webm_facts(std::span<const std::byte> file);
 
 }  // namespace meng::video

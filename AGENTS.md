@@ -4,7 +4,7 @@ The rules of the whole system (layers, single owners, agent-native design, deter
 
 ## What this repository is
 
-- The game engine system, layer 4, in two halves with omui between them: `modules/kernel/` (simulation and media, below the interface) and `modules/game/` (the game layer, above it); `tools/` holds the toolchain's total entry `meng` and the tools on the whole engine.
+- The game engine system, layer 4, in two halves with omui between them: `modules/kernel/` (simulation and media, below the interface) and `modules/game/` (the game layer, above it); `apps/` holds the toolchain's total entry `meng` and the Inspector.
 - A kernel never depends on the game layer or omui; a game never needs omui and runs headless. Only the bridge `meng.ui` knows omui (D-162). Nothing here depends on gongfu, Meng Studio, oweb or a work; `meng` finds their toolkits at run time by contribution (D-313).
 
 ## Rules of this repository
@@ -34,4 +34,4 @@ Run through the governor (90% of the machine at most): `meng-devtools govern -- 
 
 - [STATUS.md](STATUS.md): this repository's open tasks and reds, at most 200 lines, a row a task (≤ 600 characters, with its evidence).
 - A commit is one checkpoint with its evidence in the body; its subject at most 100 characters. Work arrives on the `design` branch's pull request; it merges with a merge commit only at release quality, after mlibs, mrender, hanim and omui.
-- Detail lives in [docs/](docs); the README stays within 100 lines.
+- Detail lives in [docs/](docs); the README, like each package's, stays within 50 lines.

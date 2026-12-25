@@ -33,22 +33,39 @@ lines = { sources = ["src/lines/*.cppm", "src/lines/*.cpp"] }
 # a feature — the standard library alone, and no game takes it yet (release plan §4.2 rule 3).
 net = { sources = ["src/net/*.cppm", "src/net/*.cpp"] }
 
+# A world as one subject (src/world/, module meng.runtime.world; the world plan §6): its documents designed by
+# meng.dynamics.design and played from them here. A feature: only a world editor and a world's game take it.
+world = { sources = ["src/world/*.cppm", "src/world/*.cpp"] }
+
+[feature-deps.world]
+meng.dynamics = { path = "../../kernel/dynamics", features = ["design"] }
+meng.matter = { path = "../../kernel/matter" }  # the one build of it meng.dynamics' design takes
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
+# A world's emitters (the world plan §5.6): particles that carry matter, born by hanim's rule (hanim.core:emitter),
+# flying against the world's fixed boxes; and a picture between two steps, hanim's values mixed.
+meng.particles = { path = "../../kernel/particles" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
+sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "03e974376ea0ecce2d51db7ed083dfdb05ebf524", default-features = false }
+# An entity's look, loaded when the world is played through the resolver its host gives (a project's store, a pack).
+mlibs.delivery = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
+
 [feature-deps.lines]
-mcpplibs.os      = "0.4.14"
+mcpplibs.os      = "0.4.23"
 mcpplibs.cmdline = { version = "0.7.0", features = ["agent-skills"] }
 
 [dependencies]
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "1bc1cc15d06c5bed0b92de66c6a75c3084681190" }
-"meng.agent.control" = { git = "https://github.com/meng-engine/magent", rev = "1bc1cc15d06c5bed0b92de66c6a75c3084681190" }
-mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "b04cc1eb376351ae71844d1c42dc1cdc530b721d" }
-mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "b04cc1eb376351ae71844d1c42dc1cdc530b721d" }
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "128bfacf1e7f2d4217e7d1846bfd10641ccb9c7e" }
+"meng.agent.control" = { git = "https://github.com/meng-engine/magent", rev = "128bfacf1e7f2d4217e7d1846bfd10641ccb9c7e" }
+mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
 meng.input = { path = "../input" }
-openlifa.openas  = "0.2.1"
+openlifa.openas  = "0.2.8"
 
 [test]
-features = ["net"]  # tests/net_test.cpp
+features = ["net", "world"]  # tests/net_test.cpp, tests/world_test.cpp
 
 [dev-dependencies]
-mcpplibs.mtest = "0.11.6"
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "b04cc1eb376351ae71844d1c42dc1cdc530b721d" }
-meng.agent.cts = { git = "https://github.com/meng-engine/magent", rev = "1bc1cc15d06c5bed0b92de66c6a75c3084681190" }
+mcpplibs.mtest = "0.11.7"
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "520892493aeafb232c926fd48020f79c12c6b4a3" }
+meng.agent.cts = { git = "https://github.com/meng-engine/magent", rev = "128bfacf1e7f2d4217e7d1846bfd10641ccb9c7e" }

@@ -34,7 +34,10 @@ void AirModel::step(State& state, const Input& input) {
     if (auto stepped = state.field.step(); !stepped) state.failed = stepped.error().text();
 }
 
-Air::Air(Field initial, Options options) : options_(options), timeline_(AirModel::State{std::move(initial), {}}, options_.keep) {}
+Air::Air(Field initial, Options options)
+    : Carded<>({.name = "air", .interface_name = "meng.field.air@0.1", .capabilities = meng::agent::stepped_world(true), .operations = catalog, .listing = meng::field::agent::listing,
+                .guide = meng::field::agent::guide}),
+      options_(options), timeline_(AirModel::State{std::move(initial), {}}, options_.keep) {}
 
 namespace {
 
@@ -98,8 +101,8 @@ std::string Air::changes_for(std::uint32_t cell) const {
 
 std::string Air::status() const {
     const auto& state = timeline_.state();
-    return std::format("{{\"frame\":{},\"hash\":\"{:016x}\",\"earliest\":{},\"latest\":{}{}}}", timeline_.frame(), state.field.state_hash(), timeline_.earliest(),
-                       timeline_.latest(), state.failed.empty() ? std::string() : std::format(",\"failed\":{}", meng::agent::json_text(state.failed)));
+    return meng::agent::frames_status(timeline_.frame(), timeline_.earliest(), timeline_.latest(), std::format("\"hash\":\"{:016x}\"", state.field.state_hash()),
+                                      state.failed.empty() ? std::string() : std::format(",\"failed\":{}", meng::agent::json_text(state.failed)));
 }
 
 std::string Air::observed(const Field& field, std::int64_t frame, std::optional<std::int64_t> budget) const {
@@ -115,8 +118,9 @@ std::string Air::observed(const Field& field, std::int64_t frame, std::optional<
     }
     std::string out = std::format("{{\"frame\":{},\"hash\":\"{:016x}\",\"cells\":{},\"parked\":{},\"wind\":{{\"strongest\":{},\"at\":{}}},\"channels\":[", frame,
                                   field.state_hash(), field.cells(), field.parked(), strongest, vector_text(strongest_at));
-    std::size_t shown = 0;
-    for (std::uint32_t channel = 1; channel < channels.size(); ++channel, ++shown) {
+    const std::size_t total = channels.empty() ? 0 : channels.size() - 1;
+    return meng::agent::listed_within(std::move(out), total, budget, [&](std::size_t index) {
+        const auto channel = static_cast<std::uint32_t>(index + 1);  // channel 0 is the matter's
         std::uint32_t least = std::numeric_limits<std::uint32_t>::max(), most = 0;
         Vec3 most_at{0, 0, 0};
         for (std::uint32_t cell = 0; cell < field.cells(); ++cell) {
@@ -125,36 +129,21 @@ std::string Air::observed(const Field& field, std::int64_t frame, std::optional<
             if (value > most) most = value, most_at = field.centre(cell);
         }
         if (field.cells() == 0) least = 0;
-        const std::string next =
-            std::format("{}{{\"name\":{},\"unit\":{},\"least\":{},\"most\":{},\"most_at\":{},\"total\":{}}}", shown ? "," : "", meng::agent::json_text(channels[channel].name),
+        return std::format("{{\"name\":{},\"unit\":{},\"least\":{},\"most\":{},\"most_at\":{},\"total\":{}}}", meng::agent::json_text(channels[channel].name),
                         meng::agent::json_text(channels[channel].unit), in_unit(channels[channel], least), in_unit(channels[channel], most), vector_text(most_at),
                         std::ldexp(static_cast<double>(field.total(channel)), -static_cast<int>(channels[channel].fraction)));
-        // What closes the answer (`],"more":N}`) still has to fit.
-        if (budget && out.size() + next.size() + 22 > static_cast<std::size_t>(std::max<std::int64_t>(0, *budget))) break;
-        out += next;
-    }
-    const std::size_t total = channels.empty() ? 0 : channels.size() - 1;
-    return out + std::format("],\"more\":{}}}", total - shown);
+    });
 }
 
 void Air::operate(std::string_view operation, const meng::agent::Request& request, meng::agent::Answer& answer) {
     const auto invalid = [&](std::string_view why) { answer.fail(openas::error_code::invalid_argument, why); };
-    const auto steps_of = [&]() -> std::optional<std::int64_t> {
-        const std::int64_t steps = request["steps"].integer().value_or(1);
-        if (steps < 1 || steps > options_.most_steps) return std::nullopt;
-        return steps;
-    };
-    const std::string no_steps = std::format("`steps` is 1 … {}", options_.most_steps);
     const Field& field = timeline_.state().field;
     const matter::Program& program = field.program();
     const auto channels = program.channels();
 
     if (operation == "air.observe") {
         const auto budget = request["budget"].integer();
-        const std::string seen = observed(field, timeline_.frame(), budget);
-        if (budget && seen.size() > static_cast<std::size_t>(std::max<std::int64_t>(0, *budget)))
-            return invalid(std::format("`budget` {}: the least this answers, with every channel left out, is {} bytes", *budget, seen.size()));
-        return answer.data(seen);
+        return meng::agent::answer_within(answer, budget, observed(field, timeline_.frame(), budget), "every channel");
     }
     if (operation == "air.at") {
         const auto at = place_of(request["at"]);
@@ -181,8 +170,8 @@ void Air::operate(std::string_view operation, const meng::agent::Request& reques
                                        held_.size(), once_.size()));
     }
     if (operation == "air.step") {
-        const auto steps = steps_of();
-        if (!steps) return invalid(no_steps);
+        const auto steps = meng::agent::steps_asked(request, options_.most_steps);
+        if (!steps) return invalid(steps.error());
         const std::int64_t from = timeline_.frame();
         for (std::int64_t played = 0; played < *steps; ++played) step();
         changes_.push_back({std::string(operation), openas::format(request.actor), from, timeline_.frame(), std::nullopt, false});
@@ -192,18 +181,15 @@ void Air::operate(std::string_view operation, const meng::agent::Request& reques
         return answer.data(status());
     }
     if (operation == "air.seek") {
-        const auto frame = request["frame"].integer();
-        if (!frame) return invalid("`frame`: the frame to return to");
-        if (!timeline_.seek(*frame))
-            return answer.fail(openas::error_code::stale, std::format("frame {} is outside the history kept ({} … {})", *frame, timeline_.earliest(), timeline_.latest()));
-        timeline_.branch();
+        if (!meng::agent::answer_seek(request, answer, timeline_, [&] { return status(); })) return;
         held_.clear(), once_.clear();  // what was applied belonged to the steps left behind
-        std::erase_if(changes_, [&](const Change& change) { return change.to > *frame || (change.applied && change.from >= *frame); });
-        return answer.data(status());
+        const std::int64_t frame = timeline_.frame();
+        std::erase_if(changes_, [&](const Change& change) { return change.to > frame || (change.applied && change.from >= frame); });
+        return;
     }
     if (operation == "air.branch") {
-        const auto steps = steps_of();
-        if (!steps) return invalid(no_steps);
+        const auto steps = meng::agent::steps_asked(request, options_.most_steps);
+        if (!steps) return invalid(steps.error());
         std::vector<Applied> held = held_, once = once_;
         if (const auto given = request["set"]) {
             const auto setting = setting_of(field, given);

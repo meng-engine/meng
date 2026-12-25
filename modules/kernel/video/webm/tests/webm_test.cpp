@@ -129,6 +129,32 @@ UTest cases{"meng.video.webm", [] {
         expect(parallel.done.drawn == 90 && parallel.draws == 3 && parallel.bytes == first.bytes) << "three at once: the same file";
     };
 
+    "in runs: a film's cuts begin them, and none is longer than libvpx goes without a key frame; the same bytes however many are encoded at once"_test = [] {
+        video::Format f{.width = 160, .height = 90, .timing = {{30, 1}, 48000}, .frames = 200, .channels = 0};
+        f.cuts = {25, 30, 170};  // the shot of five frames goes on into the next
+        const Encoded one = encode(f, {.threads = 1}), several = encode(f, {.threads = 5}), all = encode(f);
+        expect(!one.bytes.empty() && one.bytes == several.bytes && one.bytes == all.bytes);
+        const auto d = video::decode_webm(one.bytes);
+        expect(fatal(d.has_value())) << (d ? "" : d.error());
+        expect(eq(d->frames.size(), std::size_t{200}) && worst_psnr(f, *d) > 38);
+        // From a key frame on a film can be read: from each run's first.
+        for (const std::size_t first : {0uz, 25uz, 153uz, 170uz}) {
+            std::size_t decoded = 0;
+            const auto read = video::decode_webm(one.bytes, {.each = [&](video::Yuv420&&, std::int64_t at) { return ++decoded, at < d->frame_ns[first]; }, .from_ns = d->frame_ns[first], .sound = false});
+            expect(read.has_value() && eq(decoded, 1uz)) << first << ": " << decoded << " decoded to have it";
+        }
+        // A wide picture is cut into columns, a thread each: the same bytes as one thread's.
+        const video::Format wide{.width = 1040, .height = 96, .timing = {{30, 1}, 48000}, .frames = 24, .channels = 0};
+        const Encoded alone = encode(wide, {.threads = 1});
+        expect(!alone.bytes.empty() && alone.bytes == encode(wide, {.threads = 4}).bytes && alone.bytes == encode(wide, {.threads = 11}).bytes);
+        // One that cannot be encoded says so, and nothing is waited for.
+        video::Card card(f);
+        video::MemoryOutput out;
+        auto webm = video::webm_encoder("card.webm");
+        expect(webm->begin(f, out).has_value() && webm->frame(0, *card.frame(0), {}).has_value());
+        webm.reset();
+    };
+
     "pictures only: every frame back at its time, BT.709 limited range said, the bytes pinned and the same twice"_test = [] {
         const video::Format f{.width = 160, .height = 90, .timing = {{30, 1}, 48000}, .frames = 30, .channels = 0};
         const Encoded a = encode(f);
@@ -146,6 +172,33 @@ UTest cases{"meng.video.webm", [] {
         expect(psnr > 38) << std::format("PSNR {:.2f}", psnr);
         expect(encode(f).hash == a.hash) << "the same bytes twice";
         expect(eq(hex(a.hash), std::string("821cfb7347162cd1")));  // libvpx 1.17.0 and libwebm 1.0.0.32, one thread: every platform
+    };
+
+    "read a picture at a time: what it says of itself with nothing decoded; from any moment, the pictures the whole reading gives; stopped when enough"_test = [] {
+        const video::Format f{.width = 160, .height = 90, .timing = {{30, 1}, 48000}, .frames = 75, .channels = 2};
+        const Encoded a = encode(f, {.keyframes = 30});
+        const auto facts = video::webm_facts(a.bytes);
+        expect(fatal(facts.has_value())) << (facts ? "" : facts.error());
+        expect(facts->width == 160 && facts->height == 90 && facts->frames == 75 && facts->video_codec == "V_VP9" && facts->audio_codec == "A_OPUS" && facts->channels == 2);
+        expect(std::abs(static_cast<double>(facts->duration_ns) / 1e9 - 2.5) < 0.05) << facts->duration_ns;
+        const auto whole = video::decode_webm(a.bytes);
+        expect(fatal(whole.has_value() && whole->frames.size() == 75u));
+        for (const std::size_t wanted : {std::size_t{0}, std::size_t{40}, std::size_t{74}}) {
+            std::size_t decoded = 0;
+            std::optional<video::Yuv420> found;
+            const auto read = video::decode_webm(a.bytes, {.each =
+                                                               [&](video::Yuv420&& picture, std::int64_t at) {
+                                                                   ++decoded;
+                                                                   if (at == whole->frame_ns[wanted]) found = std::move(picture);
+                                                                   return !found;
+                                                               },
+                                                           .from_ns = whole->frame_ns[wanted],
+                                                           .sound = false});
+            expect(read.has_value() && read->frames.empty() && read->samples.empty());
+            expect(found && *found == whole->frames[wanted]) << wanted;
+            expect(decoded <= 31u) << decoded << " decoded for picture " << wanted;
+        }
+        expect(!video::webm_facts(std::as_bytes(std::span(std::string_view("RIFF")))).has_value());
     };
 
     "lossless: every Y'CbCr sample back"_test = [] {
