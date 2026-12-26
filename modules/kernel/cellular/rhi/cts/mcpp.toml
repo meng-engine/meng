@@ -25,10 +25,10 @@ sources = ["src/*.cppm", "src/*.cpp"]
 # cells that move by it) is one of the scenarios.
 meng.cellular = { path = "../..", features = ["matter"] }
 "meng.cellular.rhi" = { path = ".." }
-mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "40dc29a663c06b24a0fccced62d62155fff4944c" }
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "40dc29a663c06b24a0fccced62d62155fff4944c" }
-mlibs.cts = { git = "https://github.com/meng-engine/mlibs", rev = "40dc29a663c06b24a0fccced62d62155fff4944c" }
-mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "40dc29a663c06b24a0fccced62d62155fff4944c" }
+mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+mlibs.cts = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
 meng.matter = { path = "../../../matter" }
 
 # The suite on the page's WebGPU (tests/*_webgpu_test.cpp; omui-devtools check browser runs it in a
@@ -37,7 +37,7 @@ meng.matter = { path = "../../../matter" }
 # selected by target (mcpp 2026.11.16.1, #942), with what they import.
 [dev-dependencies]
 mcpplibs.mtest     = "0.11.7"
-mrender.rhi.webgpu = { git = "https://github.com/meng-engine/mrender", rev = "09bcac18bc4c0b97ebecfbb0ab1744a2e839711e" }
+mrender.rhi.webgpu = { git = "https://github.com/meng-engine/mrender", rev = "1ca5834f0179e89a52938f400b1a5f7900d90bf4" }
 mcpplibs.os        = "0.4.24"
 
 [test]
@@ -47,7 +47,7 @@ discover = ["tests/*.cpp", "tests/native/*.cpp"]
 discover = ["!tests/native/**"]
 
 [target.'cfg(not(os = "emscripten"))'.dev-dependencies]
-"mrender.rhi.sdl" = { git = "https://github.com/meng-engine/mrender", rev = "09bcac18bc4c0b97ebecfbb0ab1744a2e839711e" }
+"mrender.rhi.sdl" = { git = "https://github.com/meng-engine/mrender", rev = "1ca5834f0179e89a52938f400b1a5f7900d90bf4" }
 meng.cellular.present = { path = "../../present" }
-mrender = { git = "https://github.com/meng-engine/mrender", rev = "09bcac18bc4c0b97ebecfbb0ab1744a2e839711e" }
-mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "40dc29a663c06b24a0fccced62d62155fff4944c" }
+mrender = { git = "https://github.com/meng-engine/mrender", rev = "1ca5834f0179e89a52938f400b1a5f7900d90bf4" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
