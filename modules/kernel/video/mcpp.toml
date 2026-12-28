@@ -45,7 +45,7 @@ cxxflags = ["-ffp-contract=off", "-fno-fast-math"]
 [dependencies]
 mcpplibs.os = "0.4.27"  # files and path text (mcpplibs.os.fs)
 mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "eb9f197adfa7bbe02324a17d43b82310ae8a35de" }
-sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "61d2e5ba8469717e31e14bc9450e6355d5791d03", default-features = false, features = ["timeline"] }
+sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "e504a3bca4b41d7a6328c3f1e59d872fef649ae4", default-features = false, features = ["timeline"] }
 mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "eb9f197adfa7bbe02324a17d43b82310ae8a35de" }
 meng.audio = { path = "../audio" }
 mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "eb9f197adfa7bbe02324a17d43b82310ae8a35de" }  # a dissolve's light
