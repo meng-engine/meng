@@ -78,8 +78,8 @@ design = { implies = ["rigid3"], sources = ["src/design/*.cppm", "src/design/*.c
 
 [feature-deps.agent]
 mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "d0e256c88a3e2c2d3e8d884adfdee6a5f926d88a" }
-"meng.agent.control" = { git = "https://github.com/meng-engine/magent", rev = "d0e256c88a3e2c2d3e8d884adfdee6a5f926d88a" }
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "ea4abe8e50682e04c76206b5c6544b03387c8071" }
+"meng.agent.control" = { git = "https://github.com/meng-engine/magent", rev = "ea4abe8e50682e04c76206b5c6544b03387c8071" }
 mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }
 openlifa.openas  = "0.2.8"
 
@@ -108,8 +108,8 @@ mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a5
 meng.matter = { path = "../matter", default-features = false }
 
 [feature-deps.design]
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "d0e256c88a3e2c2d3e8d884adfdee6a5f926d88a", features = ["documents"] }  # what a change replaced, as its text was
-"meng.agent.control" = { git = "https://github.com/meng-engine/magent", rev = "d0e256c88a3e2c2d3e8d884adfdee6a5f926d88a" }
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "ea4abe8e50682e04c76206b5c6544b03387c8071", features = ["documents"] }  # what a change replaced, as its text was
+"meng.agent.control" = { git = "https://github.com/meng-engine/magent", rev = "ea4abe8e50682e04c76206b5c6544b03387c8071" }
 openlifa.openas      = "0.2.8"
 mcpplibs.os          = "0.4.27"
 mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc", features = ["reader"] }
@@ -134,5 +134,5 @@ features = ["agent", "matter", "rigid", "rigid3", "rigid3-agent", "rigid3-matter
 [dev-dependencies]
 mcpplibs.mtest   = "0.11.7"
 # tests/agent_test.cpp: the agent contract's suite on a body (meng.agent.cts), then kicks, seeks and branches.
-meng.agent.cts = { git = "https://github.com/meng-engine/magent", rev = "d0e256c88a3e2c2d3e8d884adfdee6a5f926d88a" }
+meng.agent.cts = { git = "https://github.com/meng-engine/magent", rev = "ea4abe8e50682e04c76206b5c6544b03387c8071" }
 mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }
