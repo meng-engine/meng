@@ -32,20 +32,20 @@ main = "src/main.cpp"
 sources = ["src/*.cppm", "src/*.cpp", "src/catalog/*.cppm", "src/design/*.cppm", "src/design/*.cpp"]
 
 [dependencies]
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "ea4abe8e50682e04c76206b5c6544b03387c8071", features = ["host", "code"] }
-mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }
-mlibs.xdef.tool = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "8ff4e3a5e3b2240ebf6f540dcb2f1f9019eff82b", features = ["host", "code"] }
+mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "7c1392a110aafe738dbbccd56250b085cf979d57" }
+mlibs.xdef.tool = { git = "https://github.com/meng-engine/mlibs", rev = "7c1392a110aafe738dbbccd56250b085cf979d57" }
 openlifa.openas  = "0.2.8"
 meng.video = { path = ".." }
 "meng.video.webm" = { path = "../webm" }
 meng.audio = { path = "../../audio", features = ["design"] }  # film.listen: what it and sound.render answer alike
-mlibs.signal = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }  # film.listen: loudness and true peak
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }  # the nearest name of a kind or a `with` misspelt
-mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }
+mlibs.signal = { git = "https://github.com/meng-engine/mlibs", rev = "7c1392a110aafe738dbbccd56250b085cf979d57" }  # film.listen: loudness and true peak
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "7c1392a110aafe738dbbccd56250b085cf979d57" }  # the nearest name of a kind or a `with` misspelt
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "7c1392a110aafe738dbbccd56250b085cf979d57" }
 mcpplibs.os      = "0.4.27"
 nlohmann.json    = "3.12.0"
 
 [dev-dependencies]
 mcpplibs.mtest = "0.11.7"
 # tests/film_design_test.cpp: the subject `film` through the design contract.
-meng.agent.cts = { git = "https://github.com/meng-engine/magent", rev = "ea4abe8e50682e04c76206b5c6544b03387c8071" }
+meng.agent.cts = { git = "https://github.com/meng-engine/magent", rev = "8ff4e3a5e3b2240ebf6f540dcb2f1f9019eff82b" }

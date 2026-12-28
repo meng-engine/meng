@@ -30,18 +30,18 @@ cxxflags = ["-fno-fast-math", "-ffp-contract=off", "-O2"]
 
 [dependencies]
 meng.matter = { path = "../matter", default-features = false }
-mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "7c1392a110aafe738dbbccd56250b085cf979d57" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "7c1392a110aafe738dbbccd56250b085cf979d57" }
 
 [features]
 # The air as an agent's subject (meng.field.agent): taken alone, the carrier stays the small tool it is.
 agent = { sources = ["src/agent/*.cppm", "src/agent/*.cpp"] }
 
 [feature-deps.agent]
-mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "ea4abe8e50682e04c76206b5c6544b03387c8071" }
-"meng.agent.control" = { git = "https://github.com/meng-engine/magent", rev = "ea4abe8e50682e04c76206b5c6544b03387c8071" }
-mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "e05e0be3d5a55177f33a4b91c75a191fce3cbcfc" }
+mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "7c1392a110aafe738dbbccd56250b085cf979d57" }
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "8ff4e3a5e3b2240ebf6f540dcb2f1f9019eff82b" }
+"meng.agent.control" = { git = "https://github.com/meng-engine/magent", rev = "8ff4e3a5e3b2240ebf6f540dcb2f1f9019eff82b" }
+mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "7c1392a110aafe738dbbccd56250b085cf979d57" }
 openlifa.openas  = "0.2.8"
 
 [test]
@@ -51,4 +51,4 @@ features = ["agent"]
 [dev-dependencies]
 mcpplibs.mtest = "0.11.7"
 meng.matter = { path = "../matter" }  # with its default features: the standard definition (json)
-meng.agent.cts = { git = "https://github.com/meng-engine/magent", rev = "ea4abe8e50682e04c76206b5c6544b03387c8071" }
+meng.agent.cts = { git = "https://github.com/meng-engine/magent", rev = "8ff4e3a5e3b2240ebf6f540dcb2f1f9019eff82b" }
