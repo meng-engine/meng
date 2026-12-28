@@ -25,7 +25,7 @@
 //       static constexpr std::array<Task, 1>    tasks{{{"jump-once", "Jump and land", jump_once}}};
 //   };
 //   meng::runtime::Runtime<Play> game(initial);
-//   meng::agent::Endpoint endpoint({.name = "breakout", .session = [&] {
+//   meng::agent::Endpoint endpoint({.name = "breakout", .session = [&](const auto&) {
 //       return std::make_unique<meng::agent::SubjectSession>(std::vector<meng::agent::Subject*>{&game}); }});
 //   → {"op":"world.observe"}  → {"op":"world.act","seen":120,"buttons":[0],"axis":[1]}  → {"op":"world.step","steps":12}
 //   → {"op":"world.branch","steps":240,"axis":[-1]}     what would be, the game untouched

@@ -336,7 +336,7 @@ UTest cases{"runtime", [] {
         Game game(Chase::State{});
         const auto directory = scratch_dir("runtime-endpoint");
         agent::Endpoint endpoint({.name = "chase", .directory = directory, .app = "org.example.chase", .interface_name = "meng.world@0.1",
-                                  .session = [&] { return std::make_unique<agent::SubjectSession>(std::vector<agent::Subject*>{&game}); }});
+                                  .session = [&](const auto&) { return std::make_unique<agent::SubjectSession>(std::vector<agent::Subject*>{&game}); }});
         auto started = endpoint.start();
         if (!started && started.error().find("not supported") != std::string::npos) {
             std::println("    skipped: local endpoints are not supported here ({})", started.error());

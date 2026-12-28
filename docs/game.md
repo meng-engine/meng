@@ -9,7 +9,7 @@ A game gives a plain-data `State` and `Input`, `step`, `steps_per_second`, `chec
 ```cpp
 import meng.runtime;
 meng::runtime::Runtime<Play> game(initial);          // stepped by the agent that plays it
-meng::agent::Endpoint endpoint({.name = "breakout", .interface_name = "meng.world@0.1", .session = [&] {
+meng::agent::Endpoint endpoint({.name = "breakout", .interface_name = "meng.world@0.1", .session = [&](const auto&) {
     return std::make_unique<meng::agent::SubjectSession>(std::vector<meng::agent::Subject*>{&game}); }});
 endpoint.start();
 while (!game.over()) endpoint.pump();
