@@ -1,0 +1,53 @@
+[package]
+namespace = "meng.cellular.rhi"
+name = "cts"
+version = "0.1.0"
+description = "Integer cellular CPU/GPU conformance on a caller-provided RHI device"
+license = "Apache-2.0"
+platforms = ["linux", "macos", "windows", "emscripten"]
+repo = "https://github.com/meng-engine/meng"
+
+[package.metadata.openmui]
+maturity = "preview"  # release plan §2.1: stable, preview or experimental (lint maturity)
+separate = "platform: the rules on a real device through SDL, native only"
+reexports = ["mlibs.cts"]  # what its interface re-exports (lint module-closure)
+kind = "backend"
+agent = { library = "conformance suite of the GPU field: for tests only" }
+
+[targets.meng-cellular-rhi-cts]
+kind = "lib"
+
+[build]
+sources = ["src/*.cppm", "src/*.cpp"]
+
+[dependencies]
+# With the feature `matter`, and the standard definition: matter lowered (encoding 3 — a table, reactions,
+# cells that move by it) is one of the scenarios.
+meng.cellular = { path = "../..", features = ["matter"] }
+"meng.cellular.rhi" = { path = ".." }
+mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+mlibs.cts = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+meng.matter = { path = "../../../matter" }
+
+# The suite on the page's WebGPU (tests/*_webgpu_test.cpp; omui-devtools check browser runs it in a
+# browser): the owner takes a backend for its tests, never a backend its consumers (D-161).
+# Its run on SDL_GPU, and the field on screen from the device's own cells (tests/native/), are native only:
+# selected by target (mcpp 2026.11.16.1, #942), with what they import.
+[dev-dependencies]
+mcpplibs.mtest     = "0.11.7"
+mrender.rhi.webgpu = { git = "https://github.com/meng-engine/mrender", rev = "1ca5834f0179e89a52938f400b1a5f7900d90bf4" }
+mcpplibs.os        = "0.4.24"
+
+[test]
+discover = ["tests/*.cpp", "tests/native/*.cpp"]
+
+[target.'cfg(os = "emscripten")'.test]
+discover = ["!tests/native/**"]
+
+[target.'cfg(not(os = "emscripten"))'.dev-dependencies]
+"mrender.rhi.sdl" = { git = "https://github.com/meng-engine/mrender", rev = "1ca5834f0179e89a52938f400b1a5f7900d90bf4" }
+meng.cellular.present = { path = "../../present" }
+mrender = { git = "https://github.com/meng-engine/mrender", rev = "1ca5834f0179e89a52938f400b1a5f7900d90bf4" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }

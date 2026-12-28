@@ -1,0 +1,61 @@
+# meng.cli — the toolchain's total entry, the command `meng` (D-305; convergence plan §4.5, D-203): one entry over every project's toolkit. A thin
+# composition: each toolkit's library and catalog are its own project's (omui.cli, hanim.studio,
+# mrender.tool); this program puts their subjects in one session of the tool kernel (meng.agent, T0). The toolkits above
+# the engine's layers (gongfu.studio, Meng Studio's mstudio) are found at run time by their contributions, never linked.
+[package]
+namespace   = "meng"
+name        = "cli"
+version     = "0.1.0"
+description = "The toolchain's total entry: one command and one MCP server over every project's toolkit"
+license     = "Apache-2.0"
+platforms   = ["linux", "macos", "windows"]
+repo        = "https://github.com/meng-engine/meng"
+
+[package.metadata.openmui]
+maturity = "experimental"  # release plan §2.1: stable, preview or experimental (lint maturity)
+separate = "product: the meng command over every toolkit"
+kind = "tool"
+reexports = ["meng.agent"]  # what its interface re-exports (lint module-closure)
+agent = { library = "a composition: each toolkit's subject and catalog are its own project's package (omui.cli, hanim.studio, mrender.tool; gongfu.studio and mstudio found at run time)" }
+
+[targets.meng-cli-core]
+kind = "lib"
+
+[targets.meng]
+kind = "bin"
+main = "src/main.cpp"
+
+[build]
+sources = ["src/*.cppm", "src/*.cpp"]
+
+[dependencies]
+mlibs.text.fonts = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }  # every script it shows carried with it (D-214)
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "fc4beaa7320455708790226341f14af848b422e3", features = ["host"] }
+# The toolkits above it (gongfu's studio, Meng Studio), found at run time in the project's graph (D-305, D-313).
+mlibs.project = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+omui.cli = { git = "https://github.com/meng-engine/omui", rev = "6c02a5bf2ef627acb20d40155d5b62bb34e38993" }
+sunrisepeak.hanim.studio = { git = "https://github.com/Sunrisepeak/hanim", rev = "bbf7e99742503d58f1650ef1dbb2331f3310cf51" }
+"mrender.film" = { git = "https://github.com/meng-engine/mrender", rev = "1ca5834f0179e89a52938f400b1a5f7900d90bf4" }      # what a film's animations are drawn on (src/animation.cpp)
+"mrender.rhi.sdl" = { git = "https://github.com/meng-engine/mrender", rev = "1ca5834f0179e89a52938f400b1a5f7900d90bf4" }
+mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+"mrender.tool" = { git = "https://github.com/meng-engine/mrender", rev = "1ca5834f0179e89a52938f400b1a5f7900d90bf4" }
+meng.audition = { path = "../../modules/audition" }
+# films (films.cpp, animation.cpp): the video toolkit with omui's sources — a view's frames on a headless host, its
+# data kinds — and hanim's: an animation document's frames
+meng.video = { path = "../../modules/kernel/video" }
+"meng.video.tool" = { path = "../../modules/kernel/video/tool" }
+omui.core = { git = "https://github.com/meng-engine/omui", rev = "6c02a5bf2ef627acb20d40155d5b62bb34e38993", default-features = false }
+omui.viewdoc = { git = "https://github.com/meng-engine/omui", rev = "6c02a5bf2ef627acb20d40155d5b62bb34e38993" }
+omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "6c02a5bf2ef627acb20d40155d5b62bb34e38993" }
+omui.lang.ts = { git = "https://github.com/meng-engine/omui", rev = "6c02a5bf2ef627acb20d40155d5b62bb34e38993" }
+omui.ui.base = { git = "https://github.com/meng-engine/omui", rev = "6c02a5bf2ef627acb20d40155d5b62bb34e38993" }
+omui.ui.markdown = { git = "https://github.com/meng-engine/omui", rev = "6c02a5bf2ef627acb20d40155d5b62bb34e38993" }
+mrender = { git = "https://github.com/meng-engine/mrender", rev = "1ca5834f0179e89a52938f400b1a5f7900d90bf4", default-features = false }
+mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "be0aa312b283c04688712839196469b274e3573e" }
+mcpplibs.os           = "0.4.24"
+
+[test]
+programs = "directory"  # tests/tool/: one program, each file run and filtered as before (not named as the program `meng`: mcpp#1028)
+
+[dev-dependencies]
+mcpplibs.mtest = "0.11.7"
