@@ -411,7 +411,7 @@ UTest cases{"matter.lab", [] {
         auto here = lab_of();
         const auto directory = mlibs::testing::scratch_dir("matter-lab-endpoint");
         agent::Endpoint endpoint({.name = "matter-lab", .directory = directory, .app = "meng.matter.lab", .interface_name = std::string(here->interface_name()),
-                                  .session = [&] { return here->session(); }});
+                                  .session = [&](const auto&) { return here->session(); }});
         auto started = endpoint.start();
         if (!started && started.error().find("not supported") != std::string::npos) {
             std::println("    skipped: local endpoints are not supported here ({})", started.error());

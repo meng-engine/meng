@@ -109,7 +109,7 @@ int serve(const cmdline::ParsedArgs& args) {
                                      .app = "meng.matter.lab",
                                      .interface_name = std::string(here.interface_name()),
                                      .spec = std::string(openas::version),
-                                     .session = [&] { return here.session(); }});
+                                     .session = [&](const auto&) { return here.session(); }});
     if (auto started = endpoint.start(); !started) return failed(started.error());
     std::println("{{\"ok\":true,\"endpoint\":{},\"directory\":{},\"lab\":{}}}", json_text(endpoint.name()), json_text(mcpplibs::os::fs::generic_utf8(endpoint.directory())), json_text(mcpplibs::os::fs::generic_utf8(here.directory())));
     std::fflush(nullptr);  // said before the first request: whoever started it reads the endpoint from here
