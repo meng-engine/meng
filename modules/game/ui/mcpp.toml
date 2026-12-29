@@ -36,24 +36,24 @@ meng.audio = { path = "../../kernel/audio" }
 features = ["game"]
 
 [dependencies]
-omui.core = { git = "https://github.com/meng-engine/omui", rev = "b0bcbbe6ed4cb04ceca3e551feb9f8954e579952", default-features = false, features = ["view"] }
+omui.core = { git = "https://github.com/meng-engine/omui", rev = "dc012544d90cfa5e5c0f9bac4cb4700988dabff1", default-features = false, features = ["view"] }
 meng.input = { path = "../input" }
-mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "eb9f197adfa7bbe02324a17d43b82310ae8a35de" }
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "11d07b2f718680cc7b04fe03e10459874beab00f" }
-mlibs.layout = { git = "https://github.com/meng-engine/mlibs", rev = "eb9f197adfa7bbe02324a17d43b82310ae8a35de" }
-mrender = { git = "https://github.com/meng-engine/mrender", rev = "59ed3dc4ac58290485b7248117c1beeb541f285d" }
-mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "eb9f197adfa7bbe02324a17d43b82310ae8a35de" }
+mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23" }
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "5036c424dd30ae927a42c4a5bf92555ff18d51f3" }
+mlibs.layout = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23" }
+mrender = { git = "https://github.com/meng-engine/mrender", rev = "2e169bbeda4995b2b7680088f01aaaa7053c6617" }
+mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23" }
 
 [dev-dependencies]
-"mlibs.text.harfbuzz" = { git = "https://github.com/meng-engine/mlibs", rev = "eb9f197adfa7bbe02324a17d43b82310ae8a35de" }  # the shaper its tests draw text with (mlibs.text's slot)
+"mlibs.text.harfbuzz" = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23" }  # the shaper its tests draw text with (mlibs.text's slot)
 mcpplibs.mtest = "0.11.7"
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "eb9f197adfa7bbe02324a17d43b82310ae8a35de" }
-omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "b0bcbbe6ed4cb04ceca3e551feb9f8954e579952" }
-omui.core = { git = "https://github.com/meng-engine/omui", rev = "b0bcbbe6ed4cb04ceca3e551feb9f8954e579952" }
-mrender.mesh = { git = "https://github.com/meng-engine/mrender", rev = "59ed3dc4ac58290485b7248117c1beeb541f285d" }
-mrender.scene = { git = "https://github.com/meng-engine/mrender", rev = "59ed3dc4ac58290485b7248117c1beeb541f285d" }
-mrender.text = { git = "https://github.com/meng-engine/mrender", rev = "59ed3dc4ac58290485b7248117c1beeb541f285d" }
-mlibs.text = { git = "https://github.com/meng-engine/mlibs", rev = "eb9f197adfa7bbe02324a17d43b82310ae8a35de" }
-mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "eb9f197adfa7bbe02324a17d43b82310ae8a35de" }
-mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "eb9f197adfa7bbe02324a17d43b82310ae8a35de" }
-meng.agent.control = { git = "https://github.com/meng-engine/magent", rev = "11d07b2f718680cc7b04fe03e10459874beab00f" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23" }
+omui.host.headless = { git = "https://github.com/meng-engine/omui", rev = "dc012544d90cfa5e5c0f9bac4cb4700988dabff1" }
+omui.core = { git = "https://github.com/meng-engine/omui", rev = "dc012544d90cfa5e5c0f9bac4cb4700988dabff1" }
+mrender.mesh = { git = "https://github.com/meng-engine/mrender", rev = "2e169bbeda4995b2b7680088f01aaaa7053c6617" }
+mrender.scene = { git = "https://github.com/meng-engine/mrender", rev = "2e169bbeda4995b2b7680088f01aaaa7053c6617" }
+mrender.text = { git = "https://github.com/meng-engine/mrender", rev = "2e169bbeda4995b2b7680088f01aaaa7053c6617" }
+mlibs.text = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23" }
+mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23" }
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23" }
+meng.agent.control = { git = "https://github.com/meng-engine/magent", rev = "5036c424dd30ae927a42c4a5bf92555ff18d51f3" }
