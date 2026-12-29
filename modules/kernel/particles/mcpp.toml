@@ -37,7 +37,7 @@ agent = { sources = ["src/agent/*.cppm", "src/agent/*.cpp"] }
 
 [feature-deps.agent]
 mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "87a12b3c17f15df9a97c2ac98c1f2ca47df75575" }
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "3a944faf93075af1a4e3ce854159c7570a8d6a8b" }
 
 [dependencies]
 meng.matter = { path = "../matter", default-features = false }

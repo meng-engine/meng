@@ -68,7 +68,7 @@ meng.matter = { path = "../matter", default-features = false }
 mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }
 
 [feature-deps.design]
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "87a12b3c17f15df9a97c2ac98c1f2ca47df75575", features = ["code"] }
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "3a944faf93075af1a4e3ce854159c7570a8d6a8b", features = ["code"] }
 openlifa.openas = "0.2.8"
 
 [dependencies]
@@ -91,7 +91,7 @@ features = ["matter", "space", "design"]
 [dev-dependencies]
 mcpplibs.mtest = "0.11.7"
 # tests/design_test.cpp: the subject `sound` through the design contract.
-meng.agent.cts = { git = "https://github.com/meng-engine/magent", rev = "87a12b3c17f15df9a97c2ac98c1f2ca47df75575" }
+meng.agent.cts = { git = "https://github.com/meng-engine/magent", rev = "3a944faf93075af1a4e3ce854159c7570a8d6a8b" }
 # tests/matter_test.cpp: the standard definition, read, with the pack of acoustics over it.
 meng.matter = { path = "../matter" }
 # tests/bodies_test.cpp: bodies land and are heard by their material (M6.5 T5.4).

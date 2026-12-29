@@ -27,7 +27,7 @@ sources = ["src/*.cppm", "src/*.cpp"]
 
 [dependencies]
 meng.cellular = { path = ".." }
-mrender = { git = "https://github.com/meng-engine/mrender", rev = "41e3aed923f55c2457119d08d7e07359292ada9f" }
+mrender = { git = "https://github.com/meng-engine/mrender", rev = "9d15c93013ed8f3c2926e28b9f4944fe5c60e814" }
 mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }
 mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }
 mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }
@@ -51,8 +51,8 @@ mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505ee
 # offscreen_test, agent_test: a field an agent operates (the kernel's `agent` feature) — under the agent contract's
 # suite, and drawn through the frame's entry and read back with no interface in the program.
 meng.cellular = { path = "..", features = ["agent"] }
-"meng.agent.cts" = { git = "https://github.com/meng-engine/magent", rev = "87a12b3c17f15df9a97c2ac98c1f2ca47df75575" }
-mrender.frame = { git = "https://github.com/meng-engine/mrender", rev = "41e3aed923f55c2457119d08d7e07359292ada9f" }
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "87a12b3c17f15df9a97c2ac98c1f2ca47df75575" }
+"meng.agent.cts" = { git = "https://github.com/meng-engine/magent", rev = "3a944faf93075af1a4e3ce854159c7570a8d6a8b" }
+mrender.frame = { git = "https://github.com/meng-engine/mrender", rev = "9d15c93013ed8f3c2926e28b9f4944fe5c60e814" }
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "3a944faf93075af1a4e3ce854159c7570a8d6a8b" }
 mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }
 mlibs.image = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }

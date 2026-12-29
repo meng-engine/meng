@@ -43,8 +43,8 @@ mcpplibs.mtest = "0.11.7"
 # tests/agent_test.cpp: a field of matter as an agent's subject (the feature `matter-agent`, which implies the
 # two it joins) — under the agent contract's suite, and the emergence scenes asked why through a session.
 meng.cellular = { path = "../../cellular", features = ["matter-agent", "rigid", "decor", "world-agent", "verbs"] }
-"meng.agent.cts" = { git = "https://github.com/meng-engine/magent", rev = "87a12b3c17f15df9a97c2ac98c1f2ca47df75575" }
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "87a12b3c17f15df9a97c2ac98c1f2ca47df75575" }
+"meng.agent.cts" = { git = "https://github.com/meng-engine/magent", rev = "3a944faf93075af1a4e3ce854159c7570a8d6a8b" }
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "3a944faf93075af1a4e3ce854159c7570a8d6a8b" }
 mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }
 # tests/coupling_test.cpp: a world of matter as a model a timeline keeps.
 mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }

@@ -46,7 +46,7 @@ mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505ee
 meng.particles = { path = "../../kernel/particles" }
 mlibs.geom = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }
 mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }
-sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "f5664b6fcbcc6c886ad9abf70cf0ebd5cf8279bb", default-features = false }
+sunrisepeak.hanim = { git = "https://github.com/Sunrisepeak/hanim", rev = "101482354ce4f2ec7de5e33fe6d7512816487485", default-features = false }
 # An entity's look, loaded when the world is played through the resolver its host gives (a project's store, a pack).
 mlibs.delivery = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }
 
@@ -55,8 +55,8 @@ mcpplibs.os      = "0.4.27"
 mcpplibs.cmdline = { version = "0.7.0", features = ["agent-skills"] }
 
 [dependencies]
-meng.agent = { git = "https://github.com/meng-engine/magent", rev = "87a12b3c17f15df9a97c2ac98c1f2ca47df75575" }
-"meng.agent.control" = { git = "https://github.com/meng-engine/magent", rev = "87a12b3c17f15df9a97c2ac98c1f2ca47df75575" }
+meng.agent = { git = "https://github.com/meng-engine/magent", rev = "3a944faf93075af1a4e3ce854159c7570a8d6a8b" }
+"meng.agent.control" = { git = "https://github.com/meng-engine/magent", rev = "3a944faf93075af1a4e3ce854159c7570a8d6a8b" }
 mlibs.simulation = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }
 mlibs.json = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }
 meng.input = { path = "../input" }
@@ -68,4 +68,4 @@ features = ["net", "world"]  # tests/net_test.cpp, tests/world_test.cpp
 [dev-dependencies]
 mcpplibs.mtest = "0.11.7"
 mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }
-meng.agent.cts = { git = "https://github.com/meng-engine/magent", rev = "87a12b3c17f15df9a97c2ac98c1f2ca47df75575" }
+meng.agent.cts = { git = "https://github.com/meng-engine/magent", rev = "3a944faf93075af1a4e3ce854159c7570a8d6a8b" }
