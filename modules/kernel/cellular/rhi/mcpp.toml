@@ -20,10 +20,10 @@ kind = "lib"
 sources = ["src/*.cppm", "src/*.cpp"]
 
 [build-dependencies]
-mlibs.shader.rules = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23", host-module = true }
+mlibs.shader.rules = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452", host-module = true }
 
 [dependencies]
 meng.cellular = { path = ".." }
-mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23" }
-mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23" }
-mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "310af8699dda4c65c93207699ee51333f5077f23" }
+mlibs.rhi = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }
+mlibs.utils = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }
+mlibs.math = { git = "https://github.com/meng-engine/mlibs", rev = "a41a60505eea6bf278fd30af7b561f7cfa485452" }
