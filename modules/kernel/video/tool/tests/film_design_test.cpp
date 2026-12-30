@@ -195,19 +195,19 @@ static UTest cases{"meng.video.tool.design", [] {
         const auto directory = fresh("preview");
         const auto subject = films_of(directory);
         const auto before = subject->preview({.at = {}, .asset = {}, .time = 1.5, .format = {}, .scale = 1});
-        expect(fatal(before.has_value())) << before.error();
+        expect(fatal(before.has_value())) << (before ? "" : before.error());
         expect(before->width == 64u && before->height == 36u && static_cast<std::uint8_t>(before->bytes[1]) == 255) << "the second shot is green";
         // Any moment, in any order, as a hand on the timeline asks: the same again, one before, one further on.
         for (const double time : {1.5, 1.5, 0.5, 1.9, 1.2}) {
             const auto again = subject->preview({.at = {}, .asset = {}, .time = time, .format = {}, .scale = 1});
-            expect(fatal(again.has_value())) << time << ": " << again.error();
+            expect(fatal(again.has_value())) << time << ": " << (again ? "" : again.error());
             expect(static_cast<std::uint8_t>(again->bytes[time < 1 ? 0 : 1]) == 255) << time;
         }
         agent::SubjectSession session({subject.get()});
         const Said said = ask(session, R"({"op":"film.set","subject":"film","node":"src/film.ts/cut/1","property":"flat","value":"#0000ff"})");
         expect(fatal(said.done)) << said.text;
         const auto after = subject->preview({.at = {}, .asset = {}, .time = 1.5, .format = {}, .scale = 1});
-        expect(fatal(after.has_value())) << after.error();
+        expect(fatal(after.has_value())) << (after ? "" : after.error());
         expect(static_cast<std::uint8_t>(after->bytes[2]) == 255 && static_cast<std::uint8_t>(after->bytes[1]) == 0);
     };
 }};
