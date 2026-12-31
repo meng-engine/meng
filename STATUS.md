@@ -11,7 +11,7 @@ This repository's open tasks and reds, at most 200 lines; a row a task (at most 
 | EN5 the experimental modules' basic gate | done (2026-11-27) | particles, field, the total entry and the audition built and tested on Linux x64; each README's Experimental section holds Target, Gap, Limits and Graduation |
 | R11 heat by mass and surface (meng.matter) | carried | the first attempt measured and set aside; combustion's heat to the air and radiation come first. Glade's known limitation, not a release blocker |
 | D-186's rest | carried | the cold-start prompt on another engine (the script's `task()`) |
-| Weaker machines (D-187) | unverified | frame rates measured on the RTX 4080; integrated GPUs and mobile devices not measured |
+| Weaker machines (D-187) | unverified | frame rates measured on a discrete GPU; integrated GPUs and mobile devices not measured |
 | Rollback over a network | open (specialised) | `meng.net` has the rollback, no transport |
 
 ## Reds

@@ -18,7 +18,7 @@ Each package's manifest says its label (`maturity`). Preview: complete within it
 
 ## Platforms
 
-Each capability on each platform is real, software, unverified or unsupported; the system's table is the site's [platforms page](https://github.com/meng-engine/site/blob/HEAD/docs/en/platforms.md). Frame rates are measured on a desktop discrete GPU (RTX 4080); integrated GPUs and mobile devices are unverified.
+Each capability on each platform is real, software, unverified or unsupported; the system's table is the site's [platforms page](https://github.com/meng-engine/site/blob/HEAD/docs/en/platforms.md). Frame rates are measured on a desktop with a discrete GPU; integrated GPUs and mobile devices are unverified.
 
 ## In 0.1
 
